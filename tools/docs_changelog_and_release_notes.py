@@ -12,7 +12,8 @@ Create all the data necessary for release notes and website changelog
 import re
 from datetime import datetime
 
-from github import Github
+from github import Github, GithubException
+from github.Issue import Issue
 
 from db.db_helpers import get_db_session
 from db.models import DpdHeadword, DpdRoot, Lookup
@@ -198,6 +199,8 @@ class ChangelogGenerator:
                 and i.closed_at >= since_date
                 # "not_planned" and "duplicate" closures are not finished work
                 and i.state_reason == "completed"
+                # an issue moved to Discussions is closed as "completed" too
+                and not self._moved_to_discussion(i)
             ]
             self.github_issues = "\n".join(
                 sorted(md, key=lambda x: int(x.split("#")[1].split()[0]))
@@ -208,6 +211,24 @@ class ChangelogGenerator:
             pr.no("no")
             pr.red(f"GitHub not available.\n{e}")
             self.github_issues = "GitHub issues not available right now..."
+
+    @staticmethod
+    def _moved_to_discussion(issue: Issue) -> bool:
+        """True when the issue was closed by converting it to a Discussion.
+
+        GitHub reports such an issue as closed "completed", although nothing
+        was built, so it is not changelog material. One timeline request per
+        issue. Fails open: an unreadable timeline (rate limit, offline) keeps
+        the issue rather than emptying the list."""
+
+        try:
+            return any(
+                event.event == "converted_to_discussion"
+                for event in issue.get_timeline()
+            )
+        except GithubException as e:
+            pr.amber(f"timeline of #{issue.number} not available: {e}")
+            return False
 
     def _get_github_issues_section(self) -> str:
         if not self.github_issues:

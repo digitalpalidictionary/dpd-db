@@ -10,7 +10,6 @@ search:
 ### GitHub Issues Closed
 - [#208 TheBuddhasWords and Dhamma.gift Tbw legacy links in dpd sutta table](https://github.com/digitalpalidictionary/dpd-db/issues/208)
 - [#277 Webapp: Speed up dictionary searches](https://github.com/digitalpalidictionary/dpd-db/issues/277)
-- [#290 Feature Request: AI-Generated Multilingual Dictionaries Using the Digital Pali Dictionary as a Source](https://github.com/digitalpalidictionary/dpd-db/issues/290)
 
 
 ### Dictionary Data Updates
