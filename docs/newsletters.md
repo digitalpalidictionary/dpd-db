@@ -1067,7 +1067,7 @@ Dear Venerable monastics, professors and Pāḷi nerds,
   
 There are a few new features worth noting this month.
 
-For Russian speakers, the [DPD website](https://dpdict.net/ru/) and [DPD docs](https://digitalpalidictionary.github.io/rus/dpdict.html) are now fully translated. There is also a combined English-Russian version [available for download](https://digitalpalidictionary.github.io/rus/dpd_rus.html). If you have knowledge of Russian and Pāḷi, [please get in touch](mailto:devamitta@sasanarakkha.org) to help improve this facility.
+For Russian speakers, the [DPD website](https://ru.dpdict.net/) and [DPD docs](https://devamitta.github.io/dpd.rus/) are now fully translated. There is also a combined English-Russian version [available for download](https://devamitta.github.io/dpd.rus/dpd_rus/). If you have knowledge of Russian and Pāḷi, [please get in touch](mailto:devamitta@sasanarakkha.org) to help improve this facility.
 
 This is the first completed translation of DPD, there are a few more in the works.
 
