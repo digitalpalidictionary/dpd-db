@@ -1,5 +1,9 @@
 # Install GoldenDict on Linux
 
+If you are __mostly online__ and would prefer an easier installation, getting the latest data directly from the DPD website, install GoldenDict and then follow [these instructions](../webapp/api_goldendict.md).
+
+If you would like to install for __offline use__, follow the instructions below.
+
 # In Brief
 
 1. download the latest version of DPD [here](https://github.com/digitalpalidictionary/dpd-db/releases/latest){target="_blank"}
