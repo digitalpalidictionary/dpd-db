@@ -599,7 +599,7 @@ acchariya 2, adāsayi, adhippeta 2, anasitvāna, anāyūhanta 1, anudeva, anupub
 - Internal Phonetic Alphabet in grammar /bʰɐɡɐʋɑː/
 - word + api ca eva iti recognized as a headword in inflections
 - improvements to [www.dpdict.net](https://www.dpdict.net)
-- API for [GoldenDIct](https://digitalpalidictionary.github.io/dpdict_api_gd.html) and [DictTango](https://digitalpalidictionary.github.io/dpdict_api_dt.html) 
+- API for [GoldenDIct](https://digitalpalidictionary.github.io/webapp/api_goldendict/) and [DictTango](https://digitalpalidictionary.github.io/webapp/api_dicttango/) 
 - Kobo dictionary
 - numerous additions and corrections based on user feedback
 
@@ -781,8 +781,8 @@ byāpeti, byāpetvā, byālika, brahmayācana, bhattacoḷa, bhattattha, bhattik
 - 1 065 780 cells of Pāḷi word data
 - 18 047 cells of Pāḷi root data
 - 100% dictionary recognition up to and including the 4 Nikāyas, Khuddakapāṭha and Dhammapada
-- DPD now available as an [Amazon Kindle dictionary](https://digitalpalidictionary.github.io/kindle.html)
-- [DPD Deconstructor](https://digitalpalidictionary.github.io/deconstructor.html): deconstructing all compounds and splitting all sandhis in the Chaṭṭha Saṅgāyana corpus, _mūla_, _aṭṭhakathā_, _ṭīkā_ and _aññā_, as well as Sutta Central texts.
+- DPD now available as an [Amazon Kindle dictionary](https://digitalpalidictionary.github.io/install/kindle/)
+- [DPD Deconstructor](https://digitalpalidictionary.github.io/features/deconstructor/): deconstructing all compounds and splitting all sandhis in the Chaṭṭha Saṅgāyana corpus, _mūla_, _aṭṭhakathā_, _ṭīkā_ and _aññā_, as well as Sutta Central texts.
 - Numerous additions and corrections based on user feedback 
 
 **new words include**: akkulapakkulika, accharāsata, ajakalāpaka 1, ajakalāpaka 2, ajjhāyī, adesesi, adhipātetvā 1, adhivāsenta, anatthapadasañhita, anantagocara, anantaradhāyamāna, anavaṭṭhitacitta, anavassutacitta, anukaraṇasadda, anupariyāya 2, anubbigga, anekajātisaṃsāra, apetakaddama, apoṭhayanta, appaṭighātī, appevanāmimassa, abalassa, abhiramamāna, avaṅka 2, avaṅkatā 1, avaṅkatā 2, avacana 2, avacanakara, avacanīya 2, avajjha 2, avaṭuma, avaḍḍhana, avaḍḍhanaka, avaḍḍhi 2, avaḍḍhikara, avaḍḍhetvā, avaṇa, avaṇṭa, avaṇṭaka, avaṇṇanīya, avaṇṇanīyasobha, avattabbatā, avattha 1, avattha 2, avada, avadaññū, avadamāna 1, avadamāna 2, avaddhi, avana, avanatha, avantataṇha, avandiya, avambhanā, avaya, avalañjita, avalañjiyamāna, avavatthāna, avavatthita, avasamāna, avasala, avasavattaka, avasavattī 2, avasiya, avasī, avasīkata, avassa, avassaka, avassana 2, avaḷañjana, avaḷañjita, avaḷañjitabba, avāka, avācayi, avātapānaka, avādita, avāyima 2, avārita, avāvaṭa 1, avāhana, avāhayi, avikampana, avikampayanta, avikampita, avikampitatta, avikarī, avikalatā, avikalatta, avikopana, avikopiya, avikopī, avikkhitta 2, avikkhittatā, avikkhittabhojitā, avikkhittamana, avikkhittamānasa, avikkhittasota, avikkhipanta, avigacchamāna, aviggaha 2, aviggahaka 1, aviggahaka 2, aviggahatta, avighatī, avicarissa, avicala, avicalita, avicārabhūmi, avicāretvā, avicāliya, avicintiya, aviccamāna, avicchijja, avicchijjamāna, avicchinna, aviccheda, avicchedatā, avicchedanattha, avijahanta 2, avijahita 2, asadisatā, āgantvāna, ājīvī, ādhipaccaparivāra, āyāmena 3, āraddhavīriya 2, āvaṭṭamāna, icchālobhasamāpanna, itibhavābhavatā, idaṃ 3, idhūpasaṅkamanta, indakhilupama, indakhīlūpama, uggiritvāna, ucchaḍḍitvāna, ucchadditvāna, udānenta, upaṭṭhapetvā 3, usīrattha, ekacāra, ekatālīsā, okaya, kakuṭa, kapaṇavisikhā, kammakiliṭṭha, kammapaccayā, kammavisuddhi, kayokaya, karavīkabhāṇitā, kahāpaṇavassa, kāyikaṃ, kālagata, kāḷīgodhā, kīḷāpana, kuṇḍadhānavana, kuṇḍikā 2, kuṇḍiṭṭhānavana, kuṇḍiyā, kusīta 2, khandhādisa, khīrapāna, khuddaputta, gāthādvaya, gihīpabbajitā, cakkavattisukha, catussata, chandaso, jālamutta, jighacchāparama, jīvitamāhu, jīvitenūpapanna, ñāṇūpapanna, tagaracandana, taṇhakkhayarata, taṇhakkhayasukha, tamanussaramāna, tikicchitabba, tirokuṭṭa, thulla 2, dakkhiṇodaka, daliddavisikhā, dassanasampadā, daharamāṇavikā, dārujapabbaja, divasatta, dukkhamanveti, dukkhamupeti, dukkhānupatitaddhagū, duddina 2, durakkha, dvattiṃsasaṅkhya, dhātuso 2, dhutavata, dhunamāna, nagarūpama, nayatī, nayidaṃ 2, nāccodātatā, nātikāḷatā, nātikisatā, nātithūlatā, nātidīghatā, nātirassatā, nāruḷha, nikāmaseyyā, niḍḍha, nibbānameti, niyāmeti 1, niyāmeti 2, nihuṃhuṅka, nīharitabba 2, nevassa 2, pakkula, paccāyāsi, paccekabodhi, paññāpāsādamāruyha, paṭipassambhana, paṭibandharūpa, paṭhavissita, paṇḍitamānī, papañcasamatikkanta, papīyana, pamuñcanta 2, payuñjanta, paradārūpasevī, paradukkhūpadhāna, paravajjānupassī, paravasa, parijunna, pariplavapasāda,parivaṭṭati, parivaṭṭamāna, pahassati 1, pahassati 2, paṃsukūladhara, pādasaṃyata, pābhata 2, pābhata 3, pāsādavāsa, piṇḍapātapaṭilābha, pipphaliguhā, piyarūpassādagadhita, pukkusāti 2, puññapāpapahīna, puññasampadā, putta 3, puttapasusammatta, purāṇakammavipākaja, pesakāravisikhā, plavatī, pheṇūpama, bāhitapāpadhamma, brahmavāda, brahmassaratā, brāhmaṇajātika, bhāṇitā, macchakacchapabhakkha 1, macchakacchapabhakkha 2, mattāsukhapariccāga, madhuvant, mahatthika, mahaddhanatara, mahabbalatara, mahākosatara, mahābhogatara, mahāvāhanatara, mahāvijitatara, maṃsalohitalepana, māṇavakavaṇṇa, mānussika, micchāsaṅkappagocara, mittasampadamāgamma, mittasampadā, mucalinda 3, mucalindamūla, yatthakāmanipātī, yatraṭṭhita, yadajjhagā, yadatītampahīnantaṃ, yasobhogasamappita, yuñjati 3, yoga 7, yoni 1, yobbanārogya, rajatapaṭiggahaṇa, rajjasukha, rājarathūpama, roganiḍḍha, lapetave, lahumeti, lābhūpanisā, lohitakumbhī, vaddhāpacāyī, vadhitvā 3, vanasmi, vapayāti, vavatthita 2, vācāsaṃyata, vigatabhaya, vijeti, vijjamānatā, vijjāvimuttivasībhāva, vitamiddha, vitiṇṇaparaloka, videsapotthaka, vinimutta 1, vinimutta 2, vippamuñcati, vibbhamituṃ, vibhūsanaṭṭhāna, vimuyhati, vivittasayana, visibbetvā 2, issāsaparama, vihacca, vihesati, vīriyamārabhanta, vūsita, vūsitabrahmacariya, veramaṇisikkhāpada, veramaṇīsikkhāpada, verasaṃsaggasaṃsaṭṭha, sakakamma, sakabhavana, sakavaṇṇa, sagandhaka, saṅkāradhāna, saṅkhāraparama, saṅgāmaji 2, saṅgāmajuttama, sacittapariyodāpana, sata 2.2, sattabbīsā, sadatthapasuta, sadisatā, sadisāsadisa, sadisāsadisatā, santuṭṭhiparama, sandhisiṅghāṭaka, sabbakammajaha, sabbakāmadada, sabbadāna, sabbapāṇā, sabbarati, sabbalokasmi,sabbavositavosāna, samādhimadhigacchati, samādhimānantarikaññamāhu, samādhilābha, sampha 2, sammāsaṅkappagocara, sayana 3, saratā, sahetudhamma, saṃphusanta 2, saṃyatuttama, saṃyojanasaṅgasattaka, sādhuvihāridhīra, sāvakapāramī, sīghassa, sītavātaduddinī, sīlabbatamatta, sukhamanveti, sukhamicchati, sukhamesāna, suchanna, suddhājīvī, sunihita, suppāraka, surūpatā, susaṇṭhānasurūpatā, susaratā, hatthasaṃyata, hurā, huṃhuṅka, huṃhuṅkajātika, hemantagimhi [377]
@@ -812,7 +812,7 @@ byāpeti, byāpetvā, byālika, brahmayācana, bhattacoḷa, bhattattha, bhattik
 - 1 447 251 unique inflected forms recognized
 - 1 016 487 cells of Pāḷi word data
 - 18 047 cells of Pāḷi root data
-- 100% dictionary recognition up to and including  [Aṅguttara Nikāya Book 7](https://digitalpalidictionary.github.io/features.html#100-dictionary-recognition-in-these-books)
+- 100% dictionary recognition up to and including  [Aṅguttara Nikāya Book 7](https://digitalpalidictionary.github.io/features/features/#100-dictionary-recognition-in-these-books)
 - Sandhi splitting and compound deconstruction now covers entire Vinaya, Sutta and Abhidhamma mūla and aṭṭhakathā
 - New database, GUI and  and exporter
 - Many small aesthetic enhancements
@@ -826,7 +826,7 @@ byāpeti, byāpetvā, byālika, brahmayācana, bhattacoḷa, bhattattha, bhattik
 - 744 roots, 2 914 root families, 29 223 words derived from roots
 - 25 257 deconstructed compounds, 1 461 082 unique inflected forms
 - 1 329 956 cells of Pāḷi data
-- 100% dictionary recognition up to and including [Aṅguttara Nikāya Book 6](https://digitalpalidictionary.github.io/features.html#100-dictionary-recognition-in-these-books)
+- 100% dictionary recognition up to and including [Aṅguttara Nikāya Book 6](https://digitalpalidictionary.github.io/features/features/#100-dictionary-recognition-in-these-books)
 - Many corrections and additions based on user feedback.
 
 ## 2023-02-05
@@ -835,9 +835,9 @@ byāpeti, byāpetvā, byālika, brahmayācana, bhattacoḷa, bhattattha, bhattik
 - 14 341 deconstructed compounds
 - 1 442 545	unique inflected forms
 - 1 323 075 cells of Pāḷi data
-- 100% dictionary recognition up to and including [Aṅguttara Nikāya Book 5](https://digitalpalidictionary.github.io/features.html#100-dictionary-recognition-in-these-books)
+- 100% dictionary recognition up to and including [Aṅguttara Nikāya Book 5](https://digitalpalidictionary.github.io/features/features/#100-dictionary-recognition-in-these-books)
 - Fixed bugs in MDict display, thanks to Ven. Kusalacitta
-- Updated numbering system to show words derived from different sources. [More info here](https://digitalpalidictionary.github.io/features.html#numbering-system).
+- Updated numbering system to show words derived from different sources. [More info here](https://digitalpalidictionary.github.io/features/features/#numbering-system).
 - Added words from DPS Pāḷi Russian dictionary, thanks to Ven. Devamitta
 - Many corrections and additions based on user feedback.
 
@@ -847,10 +847,10 @@ byāpeti, byāpetvā, byālika, brahmayācana, bhattacoḷa, bhattattha, bhattik
 - 14 107 deconstructed compounds
 - 1 414 089 unique inflected forms
 - 1 229 213 cells of Pāḷi data
-- 100% dictionary recognition up to and including [Aṅguttara Nikāya Book 3](https://digitalpalidictionary.github.io/features.html#100-dictionary-recognition-in-these-books)
-- New button called Word Families, [more informtation here](https://digitalpalidictionary.github.io/features.html#word-family)
-- Added [Bibliography](https://digitalpalidictionary.github.io/bibliography.html) and [Thanks](https://digitalpalidictionary.github.io/thanks.html) on the website and in the dictionary
-- Updated icons for degree of completition, more info [here](https://digitalpalidictionary.github.io/features.html#word-datas-degree-of-completion)
+- 100% dictionary recognition up to and including [Aṅguttara Nikāya Book 3](https://digitalpalidictionary.github.io/features/features/#100-dictionary-recognition-in-these-books)
+- New button called Word Families, [more informtation here](https://digitalpalidictionary.github.io/features/features/#word-family)
+- Added [Bibliography](https://digitalpalidictionary.github.io/bibliography/) and [Thanks](https://digitalpalidictionary.github.io/thanks/) on the website and in the dictionary
+- Updated icons for degree of completition, more info [here](https://digitalpalidictionary.github.io/features/features/#word-datas-degree-of-completion)
 - Minor aesthetic changes to lists
 - Many corrections and additions based on user feedback.
 
@@ -862,7 +862,7 @@ byāpeti, byāpetvā, byālika, brahmayācana, bhattacoḷa, bhattattha, bhattik
 - 1 213 274 cells of Pāḷi data
 - 100% dictionary recognition in Saṃyutta Nikāya books 4 & 5, Aṅguttara Nikāya Books 1 & 2
 - New categories added to Root Matrix (deno caus & pass)
-- Root Matrix now completed, [click here](https://digitalpalidictionary.github.io/rootdict.html?highlight=root%20matrix#root-matrix) for more info
+- Root Matrix now completed, [click here](https://digitalpalidictionary.github.io/features/rootdict/#root-matrix) for more info
 - Many corrections and additions based on user feedback.
 
 ## 2022-11-08
@@ -895,7 +895,7 @@ byāpeti, byāpetvā, byālika, brahmayācana, bhattacoḷa, bhattattha, bhattik
 - 1 144 606 cells of Pāḷi data
 - 100% dictionary recognition of words from Dīgha Nikāya upto Saṃyutta Nikāya Sakkasaṃyuttaṃ.
 - Added all variant readings and variant spellings found in Sutta Central texts from Dīgha Nikāya upto Saṃyutta Nikāya Sakkasaṃyuttaṃ.
-- Added system to show degree of completion of each word's data. [more info here](https://digitalpalidictionary.github.io/features.html#word-datas-degree-of-completion).
+- Added system to show degree of completion of each word's data. [more info here](https://digitalpalidictionary.github.io/features/features/#word-datas-degree-of-completion).
 - Many corrections and additions based on user feedback.
 
 ## 2022-08-12
@@ -904,7 +904,7 @@ byāpeti, byāpetvā, byālika, brahmayācana, bhattacoḷa, bhattattha, bhattik
 - 742 roots, 2 786 root families, 26 798 words derived from roots
 - 16 213 deconstructed compounds
 - 1 239 710 unique inflected forms
-- Added Root Matrix. [more info here](https://digitalpalidictionary.github.io/rootdict.html#root-matrix)
+- Added Root Matrix. [more info here](https://digitalpalidictionary.github.io/features/rootdict/#root-matrix)
 - 100% dictionary recognition of words in Dīgha Nikāya Mūla, Majjhima Nikāya Mūla and MN2 Aṭṭhakathā.
 - Changed word frequency generation process to reduce file size 
 - Inflection table words not in CST are grayed out.
@@ -914,16 +914,16 @@ byāpeti, byāpetvā, byālika, brahmayācana, bhattacoḷa, bhattattha, bhattik
 ## 2022-07-13
 
 - 62 816 headwords, 1 211 561 unique inflected forms, 25 883 complete entries, 736 roots, 2 711 root families, 14 639 deconstructed compounds
-- Added DPD Grammar Dictionary [more info here](https://digitalpalidictionary.github.io/grammardict.html) 
-- Improvements to Sandhi Splitting Algorithm [more info here](https://digitalpalidictionary.github.io/sandhi.html) 
-- Updates to DPD MDict for [iOS](https://digitalpalidictionary.github.io/install_ios.html) and [Android](https://digitalpalidictionary.github.io/install_android_mdict.html)
+- Added DPD Grammar Dictionary [more info here](https://digitalpalidictionary.github.io/features/grammardict/) 
+- Improvements to Sandhi Splitting Algorithm [more info here](https://digitalpalidictionary.github.io/features/deconstructor/) 
+- Updates to DPD MDict for [iOS](https://digitalpalidictionary.github.io/install/ios/) and [Android](https://digitalpalidictionary.github.io/install/android_dicttango/)
 - 100% dictionary recognition of words in Dīgha Nikāya Mūla Books 1-3, Majjhima Nikāya Mūla Book 2 and Aṭṭhakathā Book 2
 - Many corrections and additions based on user feedback.
 
 ## 2022-06-14
 
 - 59 066 headwords, 1 130 563 unique inflected forms, 25 880 complete entries, 733 roots, 2 659 root families
-- MDict version for [iOS](https://digitalpalidictionary.github.io/install_ios.html) and [Android](https://digitalpalidictionary.github.io/install_android_mdict.html)
+- MDict version for [iOS](https://digitalpalidictionary.github.io/install/ios/) and [Android](https://digitalpalidictionary.github.io/install/android_dicttango/)
 - Added compound deconstruction and sandhi splitting dictionary. Tested with MN 51-100 mūla and aṭṭhakathā
 - Corrections and additions based on user feedback.
 
@@ -935,7 +935,7 @@ byāpeti, byāpetvā, byālika, brahmayācana, bhattacoḷa, bhattattha, bhattik
 ## 2022-04-16 
 
 -  56 729 headwords, 1 153 773 unique inflected forms, 25 343 complete entries, 729 roots, 2 568 root families
-- Added an English to Pāḷi dictionary. check [features on the website](https://digitalpalidictionary.github.io/features.html#english-to-p%C4%81%E1%B8%B7i-dictionary) for more info.
+- Added an English to Pāḷi dictionary. check [features on the website](https://digitalpalidictionary.github.io/features/features/#english-to-pali-dictionary) for more info.
 - Added recognition of Thai script.
 - Added Sets to display a list of words grouped by a theme, e.g. bodyparts.
 - Added click-to-display for all abbreviations.
@@ -945,7 +945,7 @@ byāpeti, byāpetvā, byālika, brahmayācana, bhattacoḷa, bhattattha, bhattik
 ## 2022-03-17
 
 - 55 782 headwords, 1 129 355 unique inflected forms, 24 779 complete entries, 726 roots.
-- Added a word frequency map for every headword. [More information available here](https://digitalpalidictionary.github.io/frequency.html).
+- Added a word frequency map for every headword. [More information available here](https://digitalpalidictionary.github.io/features/frequency/).
 - Added missing words from New Concise Pāli English Dicitonary and Devamitta Pāli Study, complete with inflection tables.
 - Added sutta titles for quick lookup.
 - Fixed compound familes for prefixes and suffixes.
