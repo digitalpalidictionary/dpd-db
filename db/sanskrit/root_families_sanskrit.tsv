@@ -549,7 +549,7 @@ root_key	root_group	root_sign	root_meaning	sanskrit_root	sanskrit_root_class	san
 √khal 1	1	a	stumble, make mistake	√skhal	1	stumble	vi √khal	viskhal	viskhalita
 √khal 2	8	a	clean, rinse	√kṣal √kṣar	10	wash	√khal	kṣal	khala, kṣālayati
 √khal 2	8	*e	clean, rinse	√kṣal √kṣar	10	wash	pa √khal	prakṣal	prakṣalayitvā, prakṣālana, prakṣālayati
-√khal 2	8	*e	clean, rinse	√kṣal √kṣar	10	wash	vi √khal	vikṣar	vikṣarayitvā, vikṣal, vikṣārayati, vikṣālita, su + vikṣālita
+√khal 2	8	*e	clean, rinse	√kṣal √kṣar	10	wash	vi √khal	vikṣar	vi + tvā, vikṣarayitvā, vikṣal, vikṣārayati, vikṣālita, su + vikṣālita
 √khal 3	1	a	accumulate	√khal	1	gather	√khal	khal	khala
 √khal 3	1	a	accumulate	√khal	1	gather	saṃ √khal		śṛṅkhalaka, śṛṅkhalā
 √khā	1	ya	tell, announce	√khyā	2	see	√khā	khyā	khyāyate, khyāyamāna
@@ -2088,6 +2088,7 @@ root_key	root_group	root_sign	root_meaning	sanskrit_root	sanskrit_root_class	san
 √mith	1	a	pair	√mith	1	alternate, altercate	√mith	mith	maithuna, mithas, mithuna
 √mid	3	ya	be fat	√mid	4, 6	be fat	√mid	mid	medaka, medayati, mindayati, medas, medinī
 √milā	3	ya	shrink, wither	√mlā √mlai	2, 4	relax	√milā	mlai	a + mlāna, mlāta, mlāpayitum, mlāyati, mlāyana
+√milā	3	*āpe	shrink, wither	√mlā √mlai	2, 4	relax	pa √milā		
 √milā	3	ya	shrink, wither	√mlā √mlai	2, 4	relax	saṃ √milā		saṃ + mlāta
 √mis	1	a	wink, blink	√miṣ	6	wink	ud √mis	unmiṣ	
 √mis	1	a	wink, blink	√miṣ	6	wink	ni √mis	nimiṣ	a + nimiṣa, animiṣat, nimiṣa, nimeṣa
@@ -2357,6 +2358,7 @@ root_key	root_group	root_sign	root_meaning	sanskrit_root	sanskrit_root_class	san
 √rud	1	a	cry	√rud	2	weep	√rud	rud	arudat, arodīt, araudiṣīt, rudat, rudāna, rudita, roda, ruṇṇa (bsk), rodati, rodana, rodita, roditi, roditum, rodiṣyati
 √rud	1	*a	cry	√rud	2	weep	anu √rud	anurud	
 √rud	1	*a	cry	√rud	2	weep	ā √rud	rud	ārodana
+√rud	1	a	cry	√rud	2	weep	upa √rud		
 √rud	1	*a	cry	√rud	2	weep	pa √rud	prarud	praroditi
 √rudh 1	2	ya	obstruct	√rudh	2, 7	obstruct	√rudh	rudh	ruddha, rundhat, rundhati, rodha
 √rudh 1	2	ṃa	obstruct	√rudh	2, 7	obstruct	ava √rudh	avarudh	avaruṇaddhi, avaruddha, avarodha, avarodhaka, avarodhana, avarodhayati, na + avarudhyate
