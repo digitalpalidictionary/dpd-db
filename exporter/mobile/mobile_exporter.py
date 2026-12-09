@@ -331,20 +331,6 @@ def copy_family_tables(g: GlobalVars, dest: sqlite3.Connection) -> None:
         _copy_selected_columns(g.src, dest, table, columns)
 
 
-def _remove_links(html: str) -> str:
-    html = re.sub(r'<a href="([^"]+)">', r'<span class="blue">', html)
-    html = re.sub(r"</a>", r"</span>", html)
-    return html
-
-
-def _strip_cone_key(key: str) -> str:
-    return re.sub(r"^\d+", "", key)
-
-
-def _canonicalize_cpd_headword(headword: str) -> str:
-    return headword.replace("ṁ", "ṃ")
-
-
 _DPPN_BOLD_RE = re.compile(r"<b>(.*?)</b>", re.DOTALL)
 _DPPN_EMPTY_HEAD_RE = re.compile(r'<span class="Head">\s*\.?\s*</span>')
 
@@ -405,8 +391,6 @@ def _missing_source_error(name: str, path: Path) -> FileNotFoundError:
 def export_other_dictionaries(
     g: GlobalVars,
     dest: sqlite3.Connection,
-    *,
-    include_cone: bool = False,
 ) -> None:
     pr.green_tmr("creating dict tables")
 
@@ -437,53 +421,6 @@ def export_other_dictionaries(
     )
 
     pr.yes("ok")
-
-    # --- Cone dictionary ---
-    if include_cone:
-        pr.green_tmr("exporting Cone dictionary")
-
-        with g.pth.cone_source_path.open(encoding="utf-8") as f:
-            cone_dict: dict[str, str] = json.load(f)
-
-        cone_css = _sanitize_css(g.pth.cone_css_path.read_text(encoding="utf-8"))
-
-        batch = []
-        for key, html_body in cone_dict.items():
-            html_body = re.sub(
-                r"\s*<p>\s*&nbsp;\s*<br>\s*<br>\s*</p>\s*", "", html_body
-            )
-
-            if "href" in html_body:
-                html_body = _remove_links(html_body)
-
-            html_body = re.sub(
-                r"<!DOCTYPE[^>]*>.*?<body[^>]*>|</body>.*?</html>",
-                "",
-                html_body,
-                flags=re.DOTALL | re.IGNORECASE,
-            )
-
-            word = _strip_cone_key(key)
-            word_fuzzy = _strip_diacritics_mobile(word)
-
-            batch.append(("cone", word, word_fuzzy, html_body, ""))
-
-        dest.executemany(
-            "INSERT INTO dict_entries (dict_id, word, word_fuzzy, definition_html, definition_plain)"
-            " VALUES (?, ?, ?, ?, ?)",
-            batch,
-        )
-
-        dest.execute(
-            "INSERT INTO dict_meta (dict_id, name, author, css, entry_count)"
-            " VALUES (?, ?, ?, ?, ?)",
-            ("cone", "Cone Dictionary of Pāli", "Margaret Cone", cone_css, len(batch)),
-        )
-
-        pr.yes(len(batch))
-    else:
-        pr.green_tmr("skipping Cone dictionary")
-        pr.yes("off")
 
     # --- WordNet (Open English WordNet, English-English) ---
     pr.green_tmr("exporting WordNet dictionary")
@@ -553,49 +490,6 @@ def export_other_dictionaries(
     )
 
     pr.yes(len(batch))
-
-    # --- CPD (Critical Pali Dictionary) ---
-    pr.green_tmr("exporting CPD")
-
-    if g.pth.cpd_source_path.exists():
-        cpd_css = ""
-        if g.pth.cpd_css_path.exists():
-            cpd_css = _sanitize_css(g.pth.cpd_css_path.read_text(encoding="utf-8"))
-
-        cpd_conn = sqlite3.connect(g.pth.cpd_source_path)
-        cpd_rows = cpd_conn.execute(
-            "SELECT headword, html FROM entries ORDER BY id"
-        ).fetchall()
-        cpd_conn.close()
-
-        batch = []
-        for headword, html_body in cpd_rows:
-            word = _canonicalize_cpd_headword(headword)
-            html_body = re.sub(r"<img[^>]*>", "", html_body)
-            word_fuzzy = _strip_diacritics_mobile(word)
-            batch.append(("cpd", word, word_fuzzy, html_body, ""))
-
-        dest.executemany(
-            "INSERT INTO dict_entries (dict_id, word, word_fuzzy, definition_html, definition_plain)"
-            " VALUES (?, ?, ?, ?, ?)",
-            batch,
-        )
-
-        dest.execute(
-            "INSERT INTO dict_meta (dict_id, name, author, css, entry_count)"
-            " VALUES (?, ?, ?, ?, ?)",
-            (
-                "cpd",
-                "Critical Pali Dictionary",
-                "V. Trenckner et al.",
-                cpd_css,
-                len(batch),
-            ),
-        )
-
-        pr.yes(len(batch))
-    else:
-        pr.no("missing")
 
     # --- MW (Monier-Williams from Cologne source) ---
     pr.green_tmr("exporting Monier Williams")
@@ -882,8 +776,7 @@ def zip_mobile_db(pth: ProjectPaths) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cone", action="store_true", help="include Cone dictionary")
-    args = parser.parse_args()
+    parser.parse_args()
 
     pr.tic()
     pr.yellow_title("export mobile db")
@@ -907,11 +800,7 @@ def main() -> None:
     export_lookup(g, dest)
     copy_passthrough_tables(g, dest)
     copy_family_tables(g, dest)
-    export_other_dictionaries(
-        g,
-        dest,
-        include_cone=args.cone,
-    )
+    export_other_dictionaries(g, dest)
     write_schema_version(dest)
 
     dest.commit()

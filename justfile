@@ -189,7 +189,7 @@ export-variants:
 
 # Export mobile SQLite database for DPD Flutter app
 export-mobile:
-    uv run python exporter/mobile/mobile_exporter.py --cone
+    uv run python exporter/mobile/mobile_exporter.py
 
 # Export TPR data for Tipitaka Pali Reader
 export-tpr:
@@ -388,30 +388,6 @@ dpdict-push:
     login=$(just _dpdict-login)
     scp scripts/server_dpdict/update-dpd.sh "$login:~/update-dpd.sh"
     ssh "$login" "chmod +x ~/update-dpd.sh"
-
-# ===== CONE DICTIONARY IMPORT =====
-
-# Extract Cone entries to TSV (includes comparison)
-cone:
-    uv run python scripts/extractor/extract_cone.py
-
-# ===== CPD DICTIONARY =====
-
-# Export CPD dictionary to GoldenDict and MDict
-cpd:
-    cd resources/other-dictionaries/ && uv run python dictionaries/cpd/cpd.py && cd ../..
-
-# Scrape CPD website into data/cpd.db
-cpd-scrape:
-    cd resources/other-dictionaries/scrapers/cpd/ && uv run python scraper.py && cd ../../../..
-
-# Clean and normalise cpd.db → cpd_clean.db, then diagnose
-cpd-clean:
-    cd resources/other-dictionaries/scrapers/cpd/ && uv run python clean.py && uv run python diagnose.py && cd ../../../..
-
-# Inject supplementary intro pages into cpd_clean.db
-cpd-extras:
-    cd resources/other-dictionaries/scrapers/cpd/ && uv run python extras.py && cd ../../../..
 
 # ===== CONFIGURATION =====
 

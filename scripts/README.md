@@ -10,7 +10,7 @@ Scripts are organized by their **intent** (Action-Oriented):
 - **fix/:** To perform batch corrections on the database.
 - **add/:** To find new data to add.
 - **find/:** To search the database and report problems. Read-only.
-- **extractor/:** To extract data from source texts, such as the cone and abbreviations.
+- **extractor/:** To extract data from source texts, such as abbreviations.
 - **bash/:** The orchestration scripts behind the `just` recipes and the CI workflows.
 - **suttas/:** To extract sutta data from the BJT, CST, SC and DPD sources. See [suttas/README.md](suttas/README.md).
 - **info/:** To query or report on the project state.

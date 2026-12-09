@@ -399,10 +399,6 @@ class ProjectPaths:
         self.apte_mdict_path = base_dir / "resources/other-dictionaries/build/mdict"
         self.bhs_gd_path = base_dir / "resources/other-dictionaries/build/goldendict"
         self.bhs_mdict_path = base_dir / "resources/other-dictionaries/build/mdict"
-        self.cone_gd_path = base_dir / "resources/other-dictionaries/build/goldendict"
-        self.cone_mdict_path = base_dir / "resources/other-dictionaries/build/mdict"
-        self.cpd_gd_path = base_dir / "resources/other-dictionaries/build/goldendict"
-        self.cpd_mdict_path = base_dir / "resources/other-dictionaries/build/mdict"
         self.dppn_gd_path = base_dir / "resources/other-dictionaries/build/goldendict"
         self.dppn_mdict_path = base_dir / "resources/other-dictionaries/build/mdict"
         self.dpr_gd_path = base_dir / "resources/other-dictionaries/build/goldendict"
@@ -429,12 +425,6 @@ class ProjectPaths:
         # resources/other-dictionaries/build/goldendict
         self.bhs_json_path = (
             base_dir / "resources/other-dictionaries/build/goldendict/bhs.json"
-        )
-        self.cone_json_path = (
-            base_dir / "resources/other-dictionaries/build/goldendict/cone.json"
-        )
-        self.cpd_json_path = (
-            base_dir / "resources/other-dictionaries/build/goldendict/cpd.json"
         )
         self.dppn_json = (
             base_dir / "resources/other-dictionaries/build/goldendict/dppn.json"
@@ -494,36 +484,10 @@ class ProjectPaths:
             base_dir / "resources/other-dictionaries/dictionaries/bhs/source/bhs.xml"
         )
 
-        # resources/other-dictionaries/dictionaries/cone
-        self.cone_css_path = (
-            base_dir / "resources/other-dictionaries/dictionaries/cone/cone.css"
-        )
-
-        # resources/other-dictionaries/dictionaries/cone/source
-        self.cone_front_matter_path = (
-            base_dir
-            / "resources/other-dictionaries/dictionaries/cone/source/cone_front_matter.json"
-        )
-        self.cone_source_path = (
-            base_dir
-            / "resources/other-dictionaries/dictionaries/cone/source/cone_dict.json"
-        )
-
         # resources/other-dictionaries/dictionaries/wordnet/source
         self.wordnet_source_path = (
             base_dir
             / "resources/other-dictionaries/dictionaries/wordnet/source/wordnet_dict.json"
-        )
-
-        # resources/other-dictionaries/dictionaries/cpd
-        self.cpd_css_path = (
-            base_dir / "resources/other-dictionaries/dictionaries/cpd/cpd.css"
-        )
-
-        # resources/other-dictionaries/dictionaries/cpd/source
-        self.cpd_source_path = (
-            base_dir
-            / "resources/other-dictionaries/dictionaries/cpd/source/cpd_clean.db"
         )
 
         # resources/other-dictionaries/dictionaries/dppn
@@ -664,9 +628,6 @@ class ProjectPaths:
         self.tpr_release_path = (
             base_dir / "resources/tpr_downloads/release_zips/dpd.zip"
         )
-
-        # scripts/extractor
-        self.extract_cone_tsv_path = base_dir / "scripts/extractor/extract_cone.tsv"
 
         # scripts/find
         self.most_common_missing_words_tsv_path = (

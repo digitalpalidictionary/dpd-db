@@ -153,8 +153,8 @@ Unless specified, the repo is https://github.com/digitalpalidictionary/dpd-db.
 - `db_session.close()` is NOT a valid finding for short-lived build scripts. SQLAlchemy 2.0 has no `__del__`; the OS releases connections on process exit. Do not flag it.
 
 ## Export Flags
-- The local justfile recipes `export-mobile` (dpd-db) and `build-db` (dpd-flutter-app) MUST pass the same `mobile_exporter.py` flags (`--cone --peu --wordnet`) so a local build equals the packaged DB. Keep both in sync.
-- The CI release workflows (`mobile_release.yml`, `draft_release.yml`) intentionally pass fewer flags to ship a leaner public DB — don't align them unless deliberately changing what ships.
+- The local justfile recipes `export-mobile` (dpd-db) and `build-db` (dpd-flutter-app) MUST pass the same `mobile_exporter.py` flags so a local build equals the packaged DB. The exporter takes no flags now. Keep both in sync if one is added.
+- The CI release workflows (`mobile_release.yml`, `draft_release.yml`) pass no flags either.
 
 ## other-dictionaries submodule
 - To update ONE dictionary's source, recompress only that dictionary (scoped `tar` + `zstd -19` of its `source/` dir). NEVER run `scripts/compress_sources.py` for a single-dict update — it recompresses everything, and because tar embeds mtimes even unchanged sources produce new bytes (spurious diffs).
