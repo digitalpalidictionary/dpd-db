@@ -363,23 +363,6 @@
         "example_1": "78. Ubho khañjā ubho kuṇī, ubho visamacakkhukā [cakkhulā (sī. pī.)];",
         "translation_1": "Both are crippled (khañjā), both are crippled (kuṇī), both have squinting eyes;"
     },
-    "ḍindimaṃ": {
-        "lemma_1": "ḍindima",
-        "lemma_2": "ḍindimaṃ",
-        "pos": "masc",
-        "grammar": "masc",
-        "meaning_2": "kind of drum; tom-tom; kettledrum",
-        "root_key": "",
-        "root_sign": "",
-        "root_base": "",
-        "family_root": "",
-        "construction": "",
-        "stem": "ḍindim",
-        "pattern": "a masc",
-        "comment": "[deepseek: deepseek-v4-flash] Accusative singular in the text (object of vādayanta). Variant readings deṇḍima and ḍiṇḍima; probably a loanword.",
-        "example_1": "Athāgamā puttahatāya putto, kharassaraṃ ḍiṇḍimaṃ [deṇḍimaṃ (sī. syā. pī.), ḍindimaṃ (ka.)] vādayantoti.",
-        "translation_1": "Then the son of a woman whose son is dead came along, beating a harsh-sounding drum."
-    },
     "svāsi": {
         "lemma_1": "svāsi",
         "lemma_2": "svāsi",
