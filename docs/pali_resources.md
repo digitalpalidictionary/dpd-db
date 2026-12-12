@@ -19,7 +19,7 @@ Courses, reading apps, dictionaries and study tools for students of Pāḷi. Tic
 
 ## Reading the Tipiṭaka
 
-The first nine have DPD built in, so every word is one tap from a definition.
+The first ten have DPD built in, so every word is one tap from a definition.
 
 <div class="res" data-p="web windows mac linux android" data-rec markdown>
 [ePitaka](https://github.com/dhammanana/epitaka_app/releases){target="_blank"}: the full Chaṭṭha Saṅgāyana Tipiṭaka with commentaries, side by side with translations in over 20 languages. It carries the complete DPD, with the deconstructor and grammar dictionary, and works offline. It also runs in a browser at [epitaka.org](https://epitaka.org){target="_blank"}. Read [DPD in ePitaka](integrations/epitaka.md).
@@ -55,6 +55,10 @@ The first nine have DPD built in, so every word is one tap from a definition.
 
 <div class="res" data-p="web windows mac linux android" markdown>
 [Dhamma.gift](https://dhamma.gift/){target="_blank"}: a search engine for the suttas with filtering and grouping, plus browser extensions, an Android app, a Telegram bot and a PWA, all with DPD lookup. Read [DPD in Dhamma.gift](integrations/dhamma_gift.md).
+</div>
+
+<div class="res" data-p="web" markdown>
+[A Collated Tipiṭaka](https://collated-tipitaka.net){target="_blank"}: the Chaṭṭha Saṅgāyana Tipiṭaka with variant readings from five other editions, scans of printed pages and the full DPD on every word. Read [DPD in A Collated Tipiṭaka](integrations/collated_tipitaka.md).
 </div>
 
 <div class="res" data-p="web" markdown>

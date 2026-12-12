@@ -47,6 +47,7 @@ nav:
       - API in DictTango: "webapp/api_dicttango.md"
   - Software Integrations:
       - integrations/index.md
+      - A Collated Tipiṭaka: "integrations/collated_tipitaka.md"
       - Dhamma.gift website: "integrations/dhamma_gift.md"
       - ePitaka: "integrations/epitaka.md"
       - PaliVerse: "integrations/paliverse.md"

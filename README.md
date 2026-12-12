@@ -38,6 +38,7 @@ API: [GoldenDict](https://digitalpalidictionary.github.io/webapp/api_goldendict/
 [All Integrations](https://digitalpalidictionary.github.io/integrations/)
 
 DPD is integrated into the following software and websites.  
+[A Collated Tipiṭaka](https://collated-tipitaka.net) | [Docs](https://digitalpalidictionary.github.io/integrations/collated_tipitaka/)  
 [Dhamma.gift](https://dhamma.gift/) | [Docs](https://digitalpalidictionary.github.io/integrations/dhamma_gift/)  
 [ePitaka](https://epitaka.org/) | [Docs](https://digitalpalidictionary.github.io/integrations/epitaka/)  
 [Pāli Practice](https://www.dhammabytes.org/pali-practice/)  

@@ -27,6 +27,7 @@ DPD is integrated into these apps:
 **Websites**
 DPD is integrated into these websites:
 [All Integrations](https://digitalpalidictionary.github.io/integrations/)
+[A Collated Tipiṭaka](https://collated-tipitaka.net) | [Docs](https://digitalpalidictionary.github.io/integrations/collated_tipitaka/)
 [Dhamma.gift website](https://dhamma.gift/) | [Docs](https://digitalpalidictionary.github.io/integrations/dhamma_gift/)
 [ePitaka website](https://epitaka.org/)
 [SuttaCentral Voice](https://www.sc-voice.net/)
