@@ -26,6 +26,7 @@ To activate DPD lookup
 
 - Click any Pāḷi word in the text to see the DPD definition.
 
-![click word](../pics/sutta_central/click_word.jpg)
+![click word](../pics/sutta_central/click_word_dark.jpg#only-dark)
+![click word](../pics/sutta_central/click_word_light.jpg#only-light)
 
 - Click the left / right arrows to see the previous / next word in the text
