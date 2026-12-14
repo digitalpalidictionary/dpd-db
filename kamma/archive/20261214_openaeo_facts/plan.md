@@ -263,7 +263,7 @@ Runs only after the owner has pushed, the docs workflow has run, and the owner
 has run `just dpdict-push` then `~/update-dpd.sh` on the server
 (`scripts/server_dpdict/README.md`). Report-only; does not block finalize.
 
-- [ ] 4.1 Web app.
+- [~] 4.1 Web app.
   → verify: `https://www.dpdict.net/robots.txt` and `/llms.txt` answer 200
   `text/plain` (GET and HEAD); the home page source holds the description,
   four Open Graph tags, `og:url` and the canonical, and JSON-LD;
@@ -271,7 +271,7 @@ has run `just dpdict-push` then `~/update-dpd.sh` on the server
   the footer shows the current release (GitHub API `releases/latest` tag), not
   `v0.4.20261026`.
 
-- [ ] 4.2 Help site.
+- [~] 4.2 Help site.
   → verify: `https://digitalpalidictionary.github.io/sitemap.xml` holds 80 or
   more `<loc>` and no `<lastmod>`; `/robots.txt` answers 200; the licence page
   on github.io and on docs.dpdict.net (after the 01:00 UTC pull) carries the
@@ -279,6 +279,16 @@ has run `just dpdict-push` then `~/update-dpd.sh` on the server
   page links the DPD app. In a browser, on both hosts: open Home, go to Pāḷi
   Resources through the menu, tick a device and see the list filter, press
   back and land on Home.
+  2026-12-14 github.io (push 134fe86, CI green): sitemap 80 `<loc>`, 0
+  `<lastmod>`; `/robots.txt` 200; licence page canonical is the github.io
+  address; `/install/dpd_app/` reads "available"; home page links
+  `install/dpd_app/` 3 times (2 body + 1 nav). Browser check passed: Home →
+  Pāḷi Resources through the menu, Android filter ticked, list filtered
+  (ePitaka, Tipitaka Pali Reader, The Buddha's Words, Kiwix, Dhamma.gift,
+  Simsapa), back button landed on Home — `navigation.instant` works with the
+  filled sitemap. docs.dpdict.net still serves the old build (no canonical on
+  the licence page), as expected before the 01:00 UTC pull; browser check
+  there pending.
 
 - [ ] 4.3 Record, not a gate: one OpenAEO scan of `dpdict.net`
   (before: 47/100, 4 passed, 22 failed, 22 not measured), and the six
