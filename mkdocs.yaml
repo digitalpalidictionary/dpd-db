@@ -1,4 +1,9 @@
 site_name: Digital Pāḷi Dictionary Docs
+site_url: https://digitalpalidictionary.github.io/
+# Quoted: the ": " in the value breaks the YAML otherwise, and with it
+# docs_add_indexes.py in CI.
+site_description: "Guides for the Digital Pāḷi Dictionary (DPD), a free Pāḷi-English dictionary: installation, features, feedback and how to cite."
+site_author: Bodhirasa Bhikkhu
 docs_dir: "docs"
 repo_url: https://github.com/digitalpalidictionary/dpd-db
 site_dir: "docs_site"

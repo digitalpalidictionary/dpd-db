@@ -7,6 +7,8 @@ from types import SimpleNamespace
 import pytest
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from exporter.webapp.site_facts import JSON_LD, SITE_FACTS
+
 STATIC = Path("exporter/webapp/static")
 
 
@@ -21,6 +23,8 @@ def rendered_home(query: dict[str, str], results: str) -> str:
         bd_count=0,
         book_options=[],
         dpd_release_version="test",
+        site=SITE_FACTS,
+        site_json_ld=JSON_LD,
     )
 
 

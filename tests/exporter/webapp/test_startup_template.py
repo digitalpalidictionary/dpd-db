@@ -5,6 +5,8 @@ from types import SimpleNamespace
 import pytest
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from exporter.webapp.site_facts import JSON_LD, SITE_FACTS
+
 
 @pytest.mark.parametrize(
     ("query", "results", "welcome"),
@@ -31,6 +33,8 @@ def test_welcome_is_present_before_javascript_only_for_empty_dpd_state(
         book_options=[],
         bd_count=100,
         dpd_release_version="test",
+        site=SITE_FACTS,
+        site_json_ld=JSON_LD,
     )
     assert ("Search for Pāḷi or English words above" in output) == welcome
     if results:

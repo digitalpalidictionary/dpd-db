@@ -959,7 +959,7 @@ There is one dictionary update worth noting this month.
 
 **- CST Bold Definitions Search**
 
-The DPD website [www.dpdict.net](http://www.dpdict.net) now contains a search engine to find **bold defined** terms within the Chaṭṭha Saṅgāyana Tipiṭaka. This allows you to quickly find definitions of words in Pāḷi within Vinaya, Khuddaka Nikāya, Aṭṭhakathā, Ṭīkā and Aññā texts. This is a modern version of the only dictionary Buddhist monstics have been using for millenia. For detailed information on how to use this feature, please see the [DPD docs website](https://digitalpalidictionary.github.io/webapp/cst_bold_def/).
+The DPD website [www.dpdict.net](https://www.dpdict.net) now contains a search engine to find **bold defined** terms within the Chaṭṭha Saṅgāyana Tipiṭaka. This allows you to quickly find definitions of words in Pāḷi within Vinaya, Khuddaka Nikāya, Aṭṭhakathā, Ṭīkā and Aññā texts. This is a modern version of the only dictionary Buddhist monstics have been using for millenia. For detailed information on how to use this feature, please see the [DPD docs website](https://digitalpalidictionary.github.io/webapp/cst_bold_def/).
 
 ![image.png](pics/newsletters/06f8993dd123.jpg)
 
@@ -1177,7 +1177,7 @@ DPD now instantly recognises all words combined with ***api, ca, eva* and *iti*,
 
 ![image.png](pics/newsletters/bfd412785d18.jpg)
 
-You can now use [www.dpdict.net](http://www.dpdict.net) to always get the **latest DPD online data** inside [GoldenDict](https://digitalpalidictionary.github.io/webapp/api_goldendict/) and [DictTango](https://digitalpalidictionary.github.io/webapp/api_dicttango/) without ever having to update. Find out more [here](https://digitalpalidictionary.github.io/webapp/api_goldendict/). This method combines all the best features of the website with the functionality of your favourite dictionary program. This is what it looks like in GoldenDict.
+You can now use [www.dpdict.net](https://www.dpdict.net) to always get the **latest DPD online data** inside [GoldenDict](https://digitalpalidictionary.github.io/webapp/api_goldendict/) and [DictTango](https://digitalpalidictionary.github.io/webapp/api_dicttango/) without ever having to update. Find out more [here](https://digitalpalidictionary.github.io/webapp/api_goldendict/). This method combines all the best features of the website with the functionality of your favourite dictionary program. This is what it looks like in GoldenDict.
 
 ![image.png](pics/newsletters/607898326ebc.jpg)
 

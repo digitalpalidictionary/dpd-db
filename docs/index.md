@@ -1,12 +1,12 @@
 # Welcome to Digital Pāḷi Dictionary
 
-DPD is a feature-rich Pāḷi-English dictionary which runs <a href='https://dpdict.net' target='_blank'>on the web</a>, in GoldenDict, MDict, [DictTango](install/android_dicttango.md), [Kindle](install/kindle.md), on e-readers via [KOReader](install/koreader.md), or any other application that supports those formats.
+DPD is a feature-rich Pāḷi-English dictionary which runs <a href='https://dpdict.net' target='_blank'>on the web</a>, in the [DPD app for Android (beta)](install/dpd_app.md), in GoldenDict, MDict, [DictTango](install/android_dicttango.md), [Kindle](install/kindle.md), on e-readers via [KOReader](install/koreader.md), or any other application that supports those formats.
 
 It is a work in progress, made available for testing and feedback purposes.
 
 Please use the menu on the left to navigate around this site.
 
-Firstly, you need to get GoldenDict, MDict or DictTango installed and setup on your machine ([Win](install/win.md) / [Mac](install/mac.md) / [iOS](install/ios.md) / [Linux](install/linux.md) / [Android](install/android_dicttango.md)) or [update](install/update.md) once a month if you're already installed.
+Firstly, you need to get GoldenDict, MDict or DictTango installed and setup on your machine ([Win](install/win.md) / [Mac](install/mac.md) / [iOS](install/ios.md) / [Linux](install/linux.md) / Android: [DPD app](install/dpd_app.md) or [DictTango](install/android_dicttango.md)) or [update](install/update.md) once a month if you're already installed.
 
 Download the latest version for your device from [the releases page on GitHub](https://github.com/digitalpalidictionary/dpd-db/releases/latest){target="_blank"}.
 

@@ -1,6 +1,6 @@
 # DPD App — Beta Testing
 
-The DPD app is now avilable for beta-testing
+The DPD app is now available for beta-testing
 
 If you find bugs, installation problems, dictionary mistakes, or anything confusing, please send feedback.
 

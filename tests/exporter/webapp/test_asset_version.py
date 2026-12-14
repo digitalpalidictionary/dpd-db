@@ -9,6 +9,7 @@ import pytest
 from fastapi.templating import Jinja2Templates
 
 from exporter.webapp.precompressed_index import digest
+from exporter.webapp.site_facts import JSON_LD, SITE_FACTS
 
 ASSETS = (
     "dpd.css",
@@ -52,6 +53,8 @@ def asset_urls(static_dir: Path) -> dict[str, str]:
         book_options=[],
         bd_count=0,
         dpd_release_version="unchanged-database-release",
+        site=SITE_FACTS,
+        site_json_ld=JSON_LD,
     )
     versions = dict(re.findall(r"static/([\w.]+\.(?:js|css))\?v=([0-9a-f]+)", html))
     # A script or style added later without a version would be missed above.

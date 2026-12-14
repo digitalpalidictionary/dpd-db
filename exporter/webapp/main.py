@@ -10,6 +10,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import (
     HTMLResponse,
     JSONResponse,
+    PlainTextResponse,
     RedirectResponse,
     Response,
 )
@@ -41,6 +42,7 @@ from exporter.webapp.preloads import (
     make_headwords_clean_set,
     make_roots_count_dict,
 )
+from exporter.webapp.site_facts import JSON_LD, LLMS_TXT, SITE_FACTS
 from exporter.webapp.toolkit import (
     LICENSE_LINK_HEADER,
     LICENSE_NOTICE,
@@ -157,6 +159,10 @@ dq_globals = {
 }
 # pyrefly: ignore  # Environment.globals is unannotated, as in the update above
 templates.env.globals.update(dq_globals)
+# A separate call from the first update: test_asset_version.py executes that
+# one with a limited namespace.
+# pyrefly: ignore  # Environment.globals is unannotated, as in the update above
+templates.env.globals.update({"site": SITE_FACTS, "site_json_ld": JSON_LD})
 
 # Global CSS and JS
 with open(pth.webapp_css_path, encoding="utf-8") as f:
@@ -185,6 +191,10 @@ def home_page(request: Request, response_class=HTMLResponse):
             "bd_count": bd_count,
             "book_options": list(cst_texts.keys()),
             "dpd_release_version": dpd_release_version,
+            # Only the bare front page is the canonical address; /?q=word and
+            # /?tab=bd are other views, and any query string (tracking too)
+            # must not claim to be the front page.
+            "canonical_url": SITE_FACTS["url"] if not request.query_params else None,
         },
     )
 
@@ -757,6 +767,25 @@ class HeadwordIdConvertor(Convertor[int]):
 
 
 register_url_convertor("headword_id", HeadwordIdConvertor())
+
+
+ONE_DAY = {"Cache-Control": "public, max-age=86400"}
+ROBOTS_TXT = "User-agent: *\nAllow: /\n"
+
+
+# Neither route is in LOOKUP_PATHS, so they never wait in the lookup line.
+@app.api_route("/robots.txt", methods=["GET", "HEAD"], response_class=PlainTextResponse)
+def robots_txt():
+    """Audits and some tools look for it; a 404 already means "fetch anything"."""
+
+    return PlainTextResponse(ROBOTS_TXT, headers=ONE_DAY)
+
+
+@app.api_route("/llms.txt", methods=["GET", "HEAD"], response_class=PlainTextResponse)
+def llms_txt():
+    """Facts about DPD for AI tools, from exporter/webapp/site_facts.py."""
+
+    return PlainTextResponse(LLMS_TXT, headers=ONE_DAY)
 
 
 @app.get("/{headword_id:headword_id}")
