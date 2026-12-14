@@ -21,6 +21,8 @@ Root matrix lists every word derived from a root, ordered according to part of s
 
 The result is a comprehensive table of how the root appears within Pāḷi texts, useful for teachers and students alike. 
 
+Words with a meaning (✔ or ◑) are in **bold**, so a word with usable data can be found without opening the entries one by one.
+
 ### Root Families
 
 Each root family contains every word with the same prefix and root. 

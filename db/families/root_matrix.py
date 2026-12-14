@@ -18,6 +18,12 @@ def generate_root_matrix(db_session):
         key=lambda x: pali_sort_key(x.lemma_1),
     )
 
+    # words with a meaning (✔ or ◑) are shown in bold, so a reader can spot
+    # at a glance which words have data worth looking at.
+    # <strong> rather than <b>: td b is styled with the accent colour
+    # for the pos labels.
+    bold_lemmas = {i.lemma_1 for i in dpd_db if i.degree_of_completion in ("✔", "◑")}
+
     for counter, i in enumerate(dpd_db):
         headword = i.lemma_1
 
@@ -1506,10 +1512,13 @@ def generate_root_matrix(db_session):
                         html += f"<tr><td><b>{pos}</b></td><td>"
 
                     for word in words:
+                        word_html = superscripter_uni(word)
+                        if word in bold_lemmas:
+                            word_html = f"<strong>{word_html}</strong>"
                         if word != words[-1]:
-                            html += f"{superscripter_uni(word)}, "
+                            html += f"{word_html}, "
                         else:
-                            html += f"{superscripter_uni(word)}</td></tr>"
+                            html += f"{word_html}</td></tr>"
 
         html += "</table>"
 
