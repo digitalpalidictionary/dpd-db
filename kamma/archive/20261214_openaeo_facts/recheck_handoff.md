@@ -1,10 +1,8 @@
 # Recheck handoff — full check, one month after #303 (run in January 2027)
 
-How this brief reaches you: a systemd user timer (`dpd-openaeo-recheck.timer`,
-2027-01-14 09:00 local, persistent) launches an `omp -p` agent in the repo
-root with this file as its brief. If you are that agent, work through the job
-below. If you are another agent (OpenBot or similar) the owner pasted this
-into, same brief.
+How this brief reaches you: the owner's OpenBot app runs a once-off routine
+on 2027-01-14 09:00 (own thread, removed after it fires) whose prompt points
+at this file. Work through the job below.
 
 ## Why you are reading this
 
