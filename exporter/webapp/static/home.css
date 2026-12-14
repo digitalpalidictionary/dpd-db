@@ -141,6 +141,9 @@ html.dark-mode #header-image {
   transition: 0.3s;
   font-size: 0.8em;
   border-radius: 1px 7px 0 0;
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 4px 6px;
 }
 
 .dark-mode .tab-link {
@@ -290,6 +293,18 @@ a {
 
 .search-box:focus {
   border-color: var(--primary);
+}
+
+/* The 2px offset puts the ring on the page background, where --primary-alt
+   measures 4.24:1 (light) and 4.10:1 (dark); both clear the 3:1 a focus ring needs. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.search-box:focus-visible,
+.tab-link:focus-visible {
+  outline: 2px solid var(--primary-alt);
+  outline-offset: 2px;
 }
 
 .search-input-container {
@@ -476,12 +491,27 @@ a {
 }
 
 @media (max-width: 576px) {
-  /* Four tabs and the header buttons do not fit a phone: the tabs scroll
-     sideways instead of pushing the buttons off the screen */
+  /* All four tabs must be visible on a phone: the header icons take their
+     own row on top and the tabs wrap below them */
+  .top-controls {
+    flex-wrap: wrap;
+  }
+
+  .header-controls {
+    order: -1;
+    width: 100%;
+    justify-content: flex-end;
+  }
+
   .tab-buttons {
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  .tab-link {
+    border-width: 1px;
+    border-radius: 7px;
   }
 
   #search-form {
@@ -511,6 +541,8 @@ a {
   #search-form .small-button {
     width: 1.3em;
     height: 1.3em;
+    min-width: 24px;
+    min-height: 24px;
     flex-shrink: 0;
   }
 
@@ -582,6 +614,8 @@ a {
   padding: 0;
   transition: 0.3s;
   width: 1.3em;
+  min-width: 24px;
+  min-height: 24px;
 }
 
 .dark-mode .small-button {
@@ -614,8 +648,48 @@ a {
   color: var(--dark);
 }
 
-.help:hover .tooltip {
+/* iOS treats a tap on a link whose hover reveals content as hover only, so the
+   link needs a second tap. Links reveal on hover only where real hover exists.
+   Buttons keep the reveal everywhere: Safari does not focus a button on tap. */
+button.help:hover .tooltip,
+span.help:hover .tooltip,
+label.help:hover .tooltip {
   visibility: visible;
+}
+
+@media (hover: hover) {
+  a.help:hover .tooltip {
+    visibility: visible;
+  }
+}
+
+.help:focus-visible .tooltip {
+  visibility: visible;
+}
+
+/* The Database Query help is a label; the focus sits on the checkbox inside it. */
+label.help:has(input:focus-visible) .tooltip {
+  visibility: visible;
+}
+
+/* The switch checkbox is invisible, so the ring goes on the slider next to it. */
+.switch input:focus-visible + .slider {
+  outline: 2px solid var(--primary-alt);
+  outline-offset: 2px;
+}
+
+.velthuis-table {
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+.velthuis-table td {
+  padding: 1px 8px 1px 0;
+  text-align: left;
+}
+
+.velthuis-table td:last-child {
+  padding-right: 0;
 }
 
 .main-pane {
@@ -697,6 +771,13 @@ a {
   top: 125%;
 }
 
+/* A tap must reach the link, not a hover tooltip drawn over it. */
+@media (hover: none) {
+  [data-title]:hover::after {
+    content: none;
+  }
+}
+
 p.message {
   text-align: center;
   line-height: 150%;
@@ -721,6 +802,14 @@ p.message {
   color: var(--primary-text);
   text-decoration: none;
   font-weight: bold;
+}
+
+/* Webapp only: entries in GoldenDict keep the compact buttons from identity/css/dpd.css. */
+#dpd-tab .button-box > a.dpd-button {
+  min-height: 24px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
 }
 
 .root-summary-link {
@@ -811,6 +900,11 @@ p.message {
   color: var(--primary);
   text-decoration: none;
   transition: 1s;
+  display: inline-block;
+  box-sizing: border-box;
+  min-height: 24px;
+  padding: 2px 0;
+  line-height: 20px;
 }
 
 .footer-pane a:hover {
@@ -1150,6 +1244,16 @@ label {
     margin: 2px 0;
     justify-content: center;
     text-align: center;
+  }
+
+  /* In the stacked layout (750px and narrower) this button sits near the left edge and near the bottom of a clipped
+     pane: a box anchored to its right edge runs off the screen, and one opening
+     downward is cut off. Open it upward from the left edge instead. */
+  #bd-search-help-button .tooltip {
+    right: auto;
+    left: 0;
+    top: auto;
+    bottom: 1.8rem;
   }
 
   .bd-search-box {

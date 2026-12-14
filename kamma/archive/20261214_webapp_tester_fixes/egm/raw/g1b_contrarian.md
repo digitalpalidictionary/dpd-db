@@ -1,0 +1,21 @@
+<!-- exit 0; model group/freebees -->
+
+**Contrarian review — most of the anchored fixes survive only in narrowed form; several tester findings are phantom, by-design, or owner-copy issues.**
+
+**Major — Tap targets: real measurements, inflated remedy.** Evidence: `exporter/webapp/static/home.css:132-145` (`.tab-link`: no padding/min-height), `home.css:560-580` (`.small-button` 1.3em), `identity/css/dpd.css:244-262` (`a.dpd-button` padding 2px 5px). Failure: no tester actually missed a tap; all paths completed. Blanket 32px desktop enlargement densifies every entry, and editing shared `dpd.css` would inflate GoldenDict/embeds that travel with the data. Fix: webapp-only, `@media (pointer:coarse)` minimums (~28px), not global redesign.
+
+**Major — Tab strip: clipping real, “overlap” contradicted.** Evidence: `home.css:474-486` intentionally sets `.tab-buttons{overflow-x:auto;scrollbar-width:none}` under 576px, with explanatory comment; `home.html:61-110` puts tabs and envelope in sibling flex containers, so code cannot draw envelope over tab. Failure: hidden scrollbar makes the intentional scroll undiscoverable at 320px. Fix: one line — restore visible scrollbar/fade affordance. Renaming/wrapping the four feature tabs is owner copy, not a bug fix.
+
+**Nit — Exact-form ranking: plausible, unproven harm.** Evidence: `exporter/webapp/toolkit.py:121-124` (rowid order), `toolkit.py:146-152` (`sorted(..., key=pali_sort_key(lemma_1))`). Failure scenario is Arjun’s judgement only; summaries show POS + meaning (`templates/dpd_summary.html:4-5`), so users disambiguate before tapping. Fix if done: stable exact-`lemma_1==q` boost only, preserving homonym order; verify `mettā` and `metta`.
+
+**Nit — Duplicate result link: confirmed, trivial.** Evidence: `templates/dpd_summary.html:2-7` — word link and `►` link share identical `href`. Failure: screen-reader/keyboard users tab through the same anchor twice. Fix: make `►` a non-link span (or `aria-hidden tabindex=-1`); keep visual affordance.
+
+**Nit — Focus ring: confirmed, cheapest genuine fix.** Evidence: `home.css:277-290` (`.search-box{outline:none}`, `:focus` only recolours border). Mitigated by `autofocus` on load (`home.html:122-125`). Fix: add `:focus-visible` outline; no broader focus system needed.
+
+**Nit — Touch tooltips / envelope double-tap: browser behaviour, not app bug.** Evidence: `home.css:~605` (`.help:hover .tooltip` only, no `:focus-within`); `home.html:80-84` is a plain `<a target="_blank">`. Failure: first-tap-hover is Safari hover emulation; repeated taps opening tabs is inherent `target=_blank` semantics. Fix: add `:focus-within` for keyboard; reject JS deduping and visible header labels (no room at 320px).
+
+**Reject — “Long placeholder.”** Evidence: search input has no `placeholder` attribute at all (`home.html:122-125`); quoted sentence is welcome body text, `templates/welcome.html:1`. Phantom fix; delete it.
+
+**Reject — Inner scrolling pane as bug.** Evidence: `home.css:95-105` (`body{height:100vh;overflow:hidden}`), `home.css:~723-735` (`.dpd-pane{overflow-y:auto}` with styled 10px scrollbar). This is a deliberate app shell keeping search/settings fixed; Nadia’s page-scroll expectation is desktop noise. At most ensure expanded panels `scrollIntoView` (already done for variants, `static/dpd.js:24-26`).
+
+**Reject/defer — Translations beside examples, settings-label state, intro/contact copy, suggestion semantics.** Examples translation would require joining the separate Tipiṭaka Translations data into DPD entries — a feature, not CSS. Settings use native checkboxes whose checked state AT already exposes (`home.html:190-245`); dynamic labels are owner copy plus JS sync churn. Icon buttons already carry tooltip text/names (`home.html:68-105`). Suggestion taps do trigger loading state via `performSearch`/`showLoading` (`static/app.js:1500-1510,1648-1655`); Tom simply looked elsewhere — converting divs to listbox semantics is a standalone a11y project, not tester-confirmed pain.

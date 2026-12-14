@@ -1,0 +1,10 @@
+arjun-search-metta-inflected.spec.ts | timedOut | (none)
+arjun-search-metta.spec.ts | passed | (none)
+nadia-inflected-form-lookup.spec.ts | passed | (none)
+nadia-search-and-read-entry.spec.ts | passed | known bug | s8-targetSize-6 is still there
+nadia-search-and-read-entry.spec.ts | passed | known bug | s8-targetSize-8 is still there
+tom-find-contact-docs.spec.ts | passed | known bug | s10-targetSize-2 is still there
+tom-lookup-metta.spec.ts | timedOut | (none)
+tom-open-feedback.spec.ts | passed | (none)
+TOTAL known bug=3 bug fixed=0 failed tests=2
+NOTE: tom-lookup-metta timed out at step s3 (WebKit: suggestion dropdown stays hidden on the local server); arjun-search-metta-inflected timed out once, then passed on rerun with a size 'known bug' on s4-targetSize-1.

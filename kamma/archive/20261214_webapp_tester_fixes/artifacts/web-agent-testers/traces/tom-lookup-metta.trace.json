@@ -1,0 +1,160 @@
+{
+  "schema": "ecr.trace/0",
+  "id": "tom-lookup-metta",
+  "adapter": {
+    "id": "web-playwright",
+    "version": "0.1.0"
+  },
+  "persona": {
+    "id": "tom",
+    "profile": "Plumber, 46, checks websites on an old small iPhone between jobs, has little time.",
+    "goal": "Find out what the site offers and how to get in touch, in under two minutes.",
+    "locale": "en-GB",
+    "context": {
+      "device": "iPhone SE"
+    }
+  },
+  "params": [],
+  "invariants": [],
+  "steps": [
+    {
+      "id": "s1",
+      "action": {
+        "kind": "goto",
+        "path": "/"
+      },
+      "checkpoints": [],
+      "intent": "Open the site",
+      "evidence": {
+        "screen": "runs/tom/001.png"
+      }
+    },
+    {
+      "id": "s2",
+      "action": {
+        "kind": "fill",
+        "target": {
+          "role": "textbox",
+          "name": "search"
+        },
+        "text": "metta"
+      },
+      "checkpoints": [],
+      "intent": "Tom needs metta quickly between jobs",
+      "evidence": {
+        "screen": "runs/tom/002.png"
+      }
+    },
+    {
+      "id": "s3",
+      "action": {
+        "kind": "click",
+        "target": {
+          "text": "metta"
+        }
+      },
+      "checkpoints": [],
+      "intent": "Tap first suggestion metta",
+      "evidence": {
+        "screen": "runs/tom/004.png"
+      }
+    },
+    {
+      "id": "s4",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "link",
+          "name": "metta 2"
+        }
+      },
+      "checkpoints": [
+        {
+          "id": "s4-targetSize-1",
+          "check": {
+            "kind": "targetSize",
+            "target": {
+              "role": "link",
+              "name": "grammar",
+              "nth": 1
+            }
+          },
+          "observed": "failed"
+        },
+        {
+          "id": "s4-visible-2",
+          "check": {
+            "kind": "visible",
+            "target": {
+              "text": "nt. (+instr) goodwill (towards); friendliness (to); kindness (to) [√mitt + *a] ✔"
+            }
+          }
+        },
+        {
+          "id": "s4-url-3",
+          "check": {
+            "kind": "url",
+            "path": "/?tab=dpd&q=metta#metta_2"
+          }
+        }
+      ],
+      "intent": "Open metta 2 noun entry - the goodwill meaning",
+      "evidence": {
+        "screen": "runs/tom/005.png"
+      }
+    },
+    {
+      "id": "s5",
+      "action": {
+        "kind": "scroll",
+        "direction": "up"
+      },
+      "checkpoints": [],
+      "intent": "Back to top to check header tabs and help button",
+      "evidence": {
+        "screen": "runs/tom/007.png"
+      }
+    },
+    {
+      "id": "s6",
+      "action": {
+        "kind": "scroll",
+        "direction": "up"
+      },
+      "checkpoints": [
+        {
+          "id": "s6-targetSize-1",
+          "check": {
+            "kind": "targetSize",
+            "target": {
+              "role": "button",
+              "name": "?"
+            }
+          },
+          "observed": "failed"
+        },
+        {
+          "id": "s6-accessibleName-2",
+          "check": {
+            "kind": "accessibleName",
+            "target": {
+              "role": "link",
+              "nth": 2
+            }
+          }
+        }
+      ],
+      "intent": "Further to top header",
+      "evidence": {
+        "screen": "runs/tom/008.png"
+      }
+    }
+  ],
+  "evidence": {
+    "origin": "https://dpdict.net"
+  },
+  "provenance": {
+    "exploredAt": "2026-12-14T13:01:05.281Z",
+    "agent": "web-agent-testers (Claude Code)"
+  }
+}

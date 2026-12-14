@@ -1,0 +1,512 @@
+{
+  "desktop": {
+    "light": {
+      "summaryOrder": [
+        "#metta_1",
+        "#metta_2",
+        "#mettā",
+        "#grammar: metta"
+      ],
+      "heights": {
+        ".tab-link": {
+          "min": 28,
+          "max": 28,
+          "count": 4
+        },
+        "#search-help-button": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-down": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-up": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        ".footer-pane a": {
+          "min": 24,
+          "max": 24,
+          "count": 3
+        },
+        "#dpd-tab .button-box > a.dpd-button": {
+          "min": 24,
+          "max": 24,
+          "count": 24
+        }
+      },
+      "widths": {
+        "#search-help-button": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-down": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-up": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        }
+      },
+      "tabs": [
+        {
+          "text": "DPD",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "CST Bold Definitions",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "Tipiṭaka Translations",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "Database Query",
+          "insideViewport": true,
+          "overlapsIcon": false
+        }
+      ],
+      "linkTargets": {
+        "envelope": "dpd_email_updates",
+        "rss": "dpd_rss"
+      },
+      "tooltipVisible": {
+        "envelope": "visible",
+        "velthuis": "visible"
+      },
+      "focus": {
+        "#search-box": {
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        ".tab-link": {
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        }
+      },
+      "declensionVisible": true
+    },
+    "dark": {
+      "summaryOrder": [
+        "#metta_1",
+        "#metta_2",
+        "#mettā",
+        "#grammar: metta"
+      ],
+      "heights": {
+        ".tab-link": {
+          "min": 28,
+          "max": 28,
+          "count": 4
+        },
+        "#search-help-button": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-down": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-up": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        ".footer-pane a": {
+          "min": 24,
+          "max": 24,
+          "count": 3
+        },
+        "#dpd-tab .button-box > a.dpd-button": {
+          "min": 24,
+          "max": 24,
+          "count": 24
+        }
+      },
+      "widths": {
+        "#search-help-button": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-down": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-up": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        }
+      },
+      "tabs": [
+        {
+          "text": "DPD",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "CST Bold Definitions",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "Tipiṭaka Translations",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "Database Query",
+          "insideViewport": true,
+          "overlapsIcon": false
+        }
+      ],
+      "linkTargets": {
+        "envelope": "dpd_email_updates",
+        "rss": "dpd_rss"
+      },
+      "tooltipVisible": {
+        "envelope": "visible",
+        "velthuis": "visible"
+      },
+      "focus": {
+        "#search-box": {
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        ".tab-link": {
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        }
+      },
+      "declensionVisible": true
+    }
+  },
+  "phone320": {
+    "light": {
+      "summaryOrder": [
+        "#metta_1",
+        "#metta_2",
+        "#mettā",
+        "#grammar: metta"
+      ],
+      "heights": {
+        ".tab-link": {
+          "min": 28,
+          "max": 28,
+          "count": 4
+        },
+        "#search-help-button": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-down": {
+          "count": 0
+        },
+        "#font-size-up": {
+          "count": 0
+        },
+        ".footer-pane a": {
+          "min": 24,
+          "max": 24,
+          "count": 3
+        },
+        "#dpd-tab .button-box > a.dpd-button": {
+          "min": 24,
+          "max": 24,
+          "count": 24
+        }
+      },
+      "widths": {
+        "#search-help-button": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-down": {
+          "count": 0
+        },
+        "#font-size-up": {
+          "count": 0
+        }
+      },
+      "tabs": [
+        {
+          "text": "DPD",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "CST Bold Definitions",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "Tipiṭaka Translations",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "Database Query",
+          "insideViewport": true,
+          "overlapsIcon": false
+        }
+      ],
+      "linkTargets": {
+        "envelope": "dpd_email_updates",
+        "rss": "dpd_rss"
+      },
+      "tooltipVisible": {}
+    },
+    "dark": {
+      "summaryOrder": [
+        "#metta_1",
+        "#metta_2",
+        "#mettā",
+        "#grammar: metta"
+      ],
+      "heights": {
+        ".tab-link": {
+          "min": 28,
+          "max": 28,
+          "count": 4
+        },
+        "#search-help-button": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-down": {
+          "count": 0
+        },
+        "#font-size-up": {
+          "count": 0
+        },
+        ".footer-pane a": {
+          "min": 24,
+          "max": 24,
+          "count": 3
+        },
+        "#dpd-tab .button-box > a.dpd-button": {
+          "min": 24,
+          "max": 24,
+          "count": 24
+        }
+      },
+      "widths": {
+        "#search-help-button": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-down": {
+          "count": 0
+        },
+        "#font-size-up": {
+          "count": 0
+        }
+      },
+      "tabs": [
+        {
+          "text": "DPD",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "CST Bold Definitions",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "Tipiṭaka Translations",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "Database Query",
+          "insideViewport": true,
+          "overlapsIcon": false
+        }
+      ],
+      "linkTargets": {
+        "envelope": "dpd_email_updates",
+        "rss": "dpd_rss"
+      },
+      "tooltipVisible": {}
+    }
+  },
+  "phone375": {
+    "light": {
+      "summaryOrder": [
+        "#metta_1",
+        "#metta_2",
+        "#mettā",
+        "#grammar: metta"
+      ],
+      "heights": {
+        ".tab-link": {
+          "min": 28,
+          "max": 28,
+          "count": 4
+        },
+        "#search-help-button": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-down": {
+          "count": 0
+        },
+        "#font-size-up": {
+          "count": 0
+        },
+        ".footer-pane a": {
+          "min": 24,
+          "max": 24,
+          "count": 3
+        },
+        "#dpd-tab .button-box > a.dpd-button": {
+          "min": 24,
+          "max": 24,
+          "count": 24
+        }
+      },
+      "widths": {
+        "#search-help-button": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-down": {
+          "count": 0
+        },
+        "#font-size-up": {
+          "count": 0
+        }
+      },
+      "tabs": [
+        {
+          "text": "DPD",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "CST Bold Definitions",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "Tipiṭaka Translations",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "Database Query",
+          "insideViewport": true,
+          "overlapsIcon": false
+        }
+      ],
+      "linkTargets": {
+        "envelope": "dpd_email_updates",
+        "rss": "dpd_rss"
+      },
+      "tooltipVisible": {
+        "velthuis": "visible"
+      }
+    },
+    "dark": {
+      "summaryOrder": [
+        "#metta_1",
+        "#metta_2",
+        "#mettā",
+        "#grammar: metta"
+      ],
+      "heights": {
+        ".tab-link": {
+          "min": 28,
+          "max": 28,
+          "count": 4
+        },
+        "#search-help-button": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-down": {
+          "count": 0
+        },
+        "#font-size-up": {
+          "count": 0
+        },
+        ".footer-pane a": {
+          "min": 24,
+          "max": 24,
+          "count": 3
+        },
+        "#dpd-tab .button-box > a.dpd-button": {
+          "min": 24,
+          "max": 24,
+          "count": 24
+        }
+      },
+      "widths": {
+        "#search-help-button": {
+          "min": 24,
+          "max": 24,
+          "count": 1
+        },
+        "#font-size-down": {
+          "count": 0
+        },
+        "#font-size-up": {
+          "count": 0
+        }
+      },
+      "tabs": [
+        {
+          "text": "DPD",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "CST Bold Definitions",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "Tipiṭaka Translations",
+          "insideViewport": true,
+          "overlapsIcon": false
+        },
+        {
+          "text": "Database Query",
+          "insideViewport": true,
+          "overlapsIcon": false
+        }
+      ],
+      "linkTargets": {
+        "envelope": "dpd_email_updates",
+        "rss": "dpd_rss"
+      },
+      "tooltipVisible": {
+        "velthuis": "visible"
+      }
+    }
+  }
+}

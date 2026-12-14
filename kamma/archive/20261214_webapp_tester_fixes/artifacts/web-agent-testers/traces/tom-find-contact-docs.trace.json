@@ -1,0 +1,181 @@
+{
+  "schema": "ecr.trace/0",
+  "id": "tom-find-contact-docs",
+  "adapter": {
+    "id": "web-playwright",
+    "version": "0.1.0"
+  },
+  "persona": {
+    "id": "tom",
+    "profile": "Plumber, 46, checks websites on an old small iPhone between jobs, has little time.",
+    "goal": "Find out what the site offers and how to get in touch, in under two minutes.",
+    "locale": "en-GB",
+    "context": {
+      "device": "iPhone SE"
+    }
+  },
+  "params": [],
+  "invariants": [],
+  "steps": [
+    {
+      "id": "s1",
+      "action": {
+        "kind": "goto",
+        "path": "/"
+      },
+      "checkpoints": [],
+      "intent": "Open the site",
+      "evidence": {
+        "screen": "runs/tom/012.png"
+      }
+    },
+    {
+      "id": "s2",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "link",
+          "name": "📧"
+        }
+      },
+      "checkpoints": [],
+      "intent": "Envelope icon looks like the contact/feedback route - Tom checking it first",
+      "evidence": {
+        "screen": "runs/tom/013.png"
+      }
+    },
+    {
+      "id": "s3",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "link",
+          "name": "📧 Email updates"
+        }
+      },
+      "checkpoints": [],
+      "intent": "Second tap on envelope to actually open Email updates",
+      "evidence": {
+        "screen": "runs/tom/014.png"
+      }
+    },
+    {
+      "id": "s4",
+      "action": {
+        "kind": "switchTab",
+        "tab": 2
+      },
+      "checkpoints": [],
+      "intent": "Peek at what envelope opened - is this how to get in touch?",
+      "evidence": {
+        "screen": "runs/tom/015.png"
+      }
+    },
+    {
+      "id": "s5",
+      "action": {
+        "kind": "closeTab"
+      },
+      "checkpoints": [],
+      "intent": "Not contact - close Google form tab, back to DPD",
+      "evidence": {
+        "screen": "runs/tom/016.png"
+      }
+    },
+    {
+      "id": "s6",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "link",
+          "name": "more information"
+        }
+      },
+      "checkpoints": [],
+      "intent": "Tom wants to know what DPD is and how to get in touch - trying more information",
+      "evidence": {
+        "screen": "runs/tom/018.png"
+      }
+    },
+    {
+      "id": "s7",
+      "action": {
+        "kind": "switchTab",
+        "tab": 3
+      },
+      "checkpoints": [],
+      "intent": "See what more information opened in docs",
+      "evidence": {
+        "screen": "runs/tom/019.png"
+      }
+    },
+    {
+      "id": "s8",
+      "action": {
+        "kind": "scroll",
+        "direction": "down"
+      },
+      "checkpoints": [],
+      "intent": "Look further down docs for contact or feedback",
+      "evidence": {
+        "screen": "runs/tom/020.png"
+      }
+    },
+    {
+      "id": "s9",
+      "action": {
+        "kind": "switchTab",
+        "tab": 1
+      },
+      "checkpoints": [],
+      "intent": "Back to dictionary - docs used extra tabs and time",
+      "evidence": {
+        "screen": "runs/tom/021.png"
+      }
+    },
+    {
+      "id": "s10",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "button",
+          "name": "?"
+        }
+      },
+      "checkpoints": [
+        {
+          "id": "s10-visible-1",
+          "check": {
+            "kind": "visible",
+            "target": {
+              "role": "link",
+              "name": "Click here"
+            }
+          }
+        },
+        {
+          "id": "s10-targetSize-2",
+          "check": {
+            "kind": "targetSize",
+            "target": {
+              "role": "button",
+              "name": "? Velthuis typing: aa > ā ii > ī uu > ū \"n > ṅ ~n > ñ .t > ṭ .d > ḍ .n > ṇ .m > ṃ .l > ḷ"
+            }
+          },
+          "observed": "failed"
+        }
+      ],
+      "intent": "Try the ? help button - maybe it explains contact/feedback",
+      "evidence": {
+        "screen": "runs/tom/022.png"
+      }
+    }
+  ],
+  "evidence": {
+    "origin": "https://dpdict.net"
+  },
+  "provenance": {
+    "exploredAt": "2026-12-14T13:05:06.057Z",
+    "agent": "web-agent-testers (Claude Code)"
+  }
+}

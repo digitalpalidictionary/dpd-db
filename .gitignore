@@ -175,3 +175,8 @@ gui2/pass2x/data/
 /audio/mp3_errors
 dpd.db.prev
 *_contrib_worktree/
+
+# web-agent-testers: screenshots, logs, browser state
+/web-agent-testers/runs/
+/web-agent-testers/run/
+/web-agent-testers/report/

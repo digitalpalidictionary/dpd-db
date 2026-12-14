@@ -1,0 +1,220 @@
+{
+  "schema": "ecr.trace/0",
+  "id": "nadia-search-and-read-entry",
+  "adapter": {
+    "id": "web-playwright",
+    "version": "0.1.0"
+  },
+  "persona": {
+    "id": "nadia",
+    "profile": "Accountant, 41, on a laptop at work, compares offers carefully and reads the small print.",
+    "goal": "Understand what the site offers and its price, then do the main action end to end.",
+    "locale": "en-GB",
+    "context": {
+      "device": "Desktop Chrome"
+    }
+  },
+  "params": [],
+  "invariants": [],
+  "steps": [
+    {
+      "id": "s1",
+      "action": {
+        "kind": "goto",
+        "path": "/"
+      },
+      "checkpoints": [],
+      "intent": "Open the site",
+      "evidence": {
+        "screen": "runs/nadia/039.png"
+      }
+    },
+    {
+      "id": "s2",
+      "action": {
+        "kind": "fill",
+        "target": {
+          "role": "textbox",
+          "name": "search"
+        },
+        "text": "metta"
+      },
+      "checkpoints": [],
+      "evidence": {
+        "screen": "runs/nadia/040.png"
+      }
+    },
+    {
+      "id": "s3",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "button",
+          "name": "search"
+        }
+      },
+      "checkpoints": [],
+      "evidence": {
+        "screen": "runs/nadia/041.png"
+      }
+    },
+    {
+      "id": "s4",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "link",
+          "name": "metta 1"
+        }
+      },
+      "checkpoints": [],
+      "evidence": {
+        "screen": "runs/nadia/044.png"
+      }
+    },
+    {
+      "id": "s5",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "link",
+          "name": "grammar",
+          "nth": 0
+        }
+      },
+      "checkpoints": [],
+      "evidence": {
+        "screen": "runs/nadia/045.png"
+      }
+    },
+    {
+      "id": "s6",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "link",
+          "name": "examples",
+          "nth": 0
+        }
+      },
+      "checkpoints": [],
+      "evidence": {
+        "screen": "runs/nadia/048.png"
+      }
+    },
+    {
+      "id": "s7",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "link",
+          "name": "declension",
+          "nth": 0
+        }
+      },
+      "checkpoints": [],
+      "evidence": {
+        "screen": "runs/nadia/049.png"
+      }
+    },
+    {
+      "id": "s8",
+      "action": {
+        "kind": "scroll",
+        "direction": "down",
+        "target": {
+          "role": "heading",
+          "name": "metta 1"
+        }
+      },
+      "checkpoints": [
+        {
+          "id": "s8-visible-1",
+          "check": {
+            "kind": "visible",
+            "target": {
+              "text": "abyāpajja, avera, mettāvihārī, sametta"
+            }
+          }
+        },
+        {
+          "id": "s8-visible-2",
+          "check": {
+            "kind": "visible",
+            "target": {
+              "text": "metta ¹ is a adj declension (like samannāgata)"
+            }
+          }
+        },
+        {
+          "id": "s8-visible-3",
+          "check": {
+            "kind": "visible",
+            "target": {
+              "text": "metta ¹ is a adj declension (like samannāgata)"
+            }
+          }
+        },
+        {
+          "id": "s8-visible-4",
+          "check": {
+            "kind": "visible",
+            "target": {
+              "text": "metto"
+            }
+          }
+        },
+        {
+          "id": "s8-visible-5",
+          "check": {
+            "kind": "visible",
+            "target": {
+              "text": "abyāpajja, avera, mettāvihārī, sametta"
+            }
+          }
+        },
+        {
+          "id": "s8-targetSize-6",
+          "check": {
+            "kind": "targetSize",
+            "target": {
+              "role": "tab",
+              "name": "DPD"
+            }
+          },
+          "observed": "failed"
+        },
+        {
+          "id": "s8-visible-7",
+          "check": {
+            "kind": "visible",
+            "target": {
+              "text": "MN31 cūḷagosiṅgasuttaṃ"
+            }
+          }
+        },
+        {
+          "id": "s8-targetSize-8",
+          "check": {
+            "kind": "targetSize",
+            "target": {
+              "role": "button",
+              "name": "?"
+            }
+          },
+          "observed": "failed"
+        }
+      ],
+      "evidence": {
+        "screen": "runs/nadia/054.png"
+      }
+    }
+  ],
+  "evidence": {
+    "origin": "https://dpdict.net"
+  },
+  "provenance": {
+    "exploredAt": "2026-12-14T13:17:01.309Z",
+    "agent": "web-agent-testers (Claude Code)"
+  }
+}

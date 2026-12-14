@@ -599,3 +599,8 @@
 - 2026-11-22 [WORKFLOW] happy-dom gives a test file an `import.meta.url` that is not a file scheme, so `new URL(..., import.meta.url)` fails in vitest here. Read fixtures with `resolve(__dirname, ...)`.
 - 2026-12-14 [BEHAVIOR] A revert proof must change the value the test actually reads, not a nearby name: changing `SITE_FACTS["license_url"]` alone left `JSON_LD["license"]` holding the real URL, so the licence test would have passed; the first revert attempt was caught by reading, not by the test run.
 - 2026-12-14 [BEHAVIOR] The edit tool applies a multi-operation call all-or-nothing: one bad operation aborted the whole call and the route re-add before it never landed; after a rejected call, verify what landed before running checks.
+- 2026-12-14 [BEHAVIOR] Told the owner the Bold Definitions help box was fixed without opening the screenshot I had just taken; it was cut off at the bottom. Open the picture before saying a layout fix works.
+- 2026-12-14 [BEHAVIOR] A Jinja-only test passed for the new welcome line while app.js replaced that text on load; a reviewer found it. Test a UI change in the loaded page, and grep the scripts for a second copy of the same text.
+- 2026-12-14 [WORKFLOW] The webapp makes its file version tag at server start, so a changed style file stays cached on a phone until the server restarts. Restart before a phone test, or reload with the cache off.
+- 2026-12-14 [POSITIVE] Driving the owner's phone worked well: adb reverse for the local server, screencap for pictures, Chrome remote debugging for sizes. It found the Chrome bottom-bar problem that code reading could not.
+- 2026-12-14 [WORKFLOW] Kill a test server by the pids from ps, excluding my own bash -c line; a pattern kill took out the shell once.

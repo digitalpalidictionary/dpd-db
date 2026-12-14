@@ -1,0 +1,132 @@
+{
+  "schema": "ecr.trace/0",
+  "id": "tom-open-feedback",
+  "adapter": {
+    "id": "web-playwright",
+    "version": "0.1.0"
+  },
+  "persona": {
+    "id": "tom",
+    "profile": "Plumber, 46, checks websites on an old small iPhone between jobs, has little time.",
+    "goal": "Find out what the site offers and how to get in touch, in under two minutes.",
+    "locale": "en-GB",
+    "context": {
+      "device": "iPhone SE"
+    }
+  },
+  "params": [],
+  "invariants": [],
+  "steps": [
+    {
+      "id": "s1",
+      "action": {
+        "kind": "goto",
+        "path": "/"
+      },
+      "checkpoints": [],
+      "intent": "Open the site",
+      "evidence": {
+        "screen": "runs/tom/024.png"
+      }
+    },
+    {
+      "id": "s2",
+      "action": {
+        "kind": "fill",
+        "target": {
+          "role": "textbox",
+          "name": "search"
+        },
+        "text": "metta"
+      },
+      "checkpoints": [],
+      "intent": "Back to metta entry to find its feedback link",
+      "evidence": {
+        "screen": "runs/tom/025.png"
+      }
+    },
+    {
+      "id": "s3",
+      "action": {
+        "kind": "press",
+        "key": "Enter"
+      },
+      "checkpoints": [],
+      "intent": "Enter to run the metta search",
+      "evidence": {
+        "screen": "runs/tom/027.png"
+      }
+    },
+    {
+      "id": "s4",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "link",
+          "name": "metta 2"
+        }
+      },
+      "checkpoints": [],
+      "intent": "Open metta 2 entry to reach its feedback button",
+      "evidence": {
+        "screen": "runs/tom/028.png"
+      }
+    },
+    {
+      "id": "s5",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "link",
+          "name": "feedback",
+          "nth": 1
+        }
+      },
+      "checkpoints": [],
+      "intent": "Open feedback for metta 2 - look only, will not submit",
+      "evidence": {
+        "screen": "runs/tom/029.png"
+      }
+    },
+    {
+      "id": "s6",
+      "action": {
+        "kind": "scroll",
+        "direction": "down"
+      },
+      "checkpoints": [
+        {
+          "id": "s6-visible-1",
+          "check": {
+            "kind": "visible",
+            "target": {
+              "role": "link",
+              "name": "Add a missing word"
+            }
+          }
+        },
+        {
+          "id": "s6-visible-2",
+          "check": {
+            "kind": "visible",
+            "target": {
+              "role": "link",
+              "name": "How to cite"
+            }
+          }
+        }
+      ],
+      "intent": "Read rest of feedback panel - stop before any form submit",
+      "evidence": {
+        "screen": "runs/tom/030.png"
+      }
+    }
+  ],
+  "evidence": {
+    "origin": "https://dpdict.net"
+  },
+  "provenance": {
+    "exploredAt": "2026-12-14T13:07:58.855Z",
+    "agent": "web-agent-testers (Claude Code)"
+  }
+}

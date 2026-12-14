@@ -93,6 +93,12 @@ document.addEventListener("click", function (event) {
                 target.classList.toggle("hidden");
             }
 
+            // An opened section can start below the visible area of a scrolling pane.
+            // openPanels fills the panel synchronously, so its content is already in place.
+            if (!target.classList.contains("hidden")) {
+                target.scrollIntoView({ block: "nearest" });
+            }
+
             if (otherButton.classList.contains("close")) {
                  var target_control = document.querySelector('a.dpd-button[data-target="' + target_id + '"]');
                 if (target_control) {

@@ -501,6 +501,7 @@ function render(keepForm = false) {
     if (appState.dpd.resultsHTML === "" && appState.dpd.searchTerm === "") {
       // Get the startMessage from home.js
       const startMessage = `
+        <p class="message">${window.DPD_DESCRIPTION}</p>
         <p class="message">Search for Pāḷi or English words above using <b>Unicode</b> or <b>Velthuis</b> characters.</p>
         <p class="message"><b>Double click</b> on any word to search for it.</p>
         <p class="message">Adjust the <b>settings</b> to suit your preferences.</p>

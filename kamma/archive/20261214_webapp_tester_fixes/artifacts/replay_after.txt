@@ -1,0 +1,12 @@
+arjun-search-metta-inflected.spec.ts | timedOut | (none)
+arjun-search-metta.spec.ts | passed | (none)
+nadia-inflected-form-lookup.spec.ts | passed | (none)
+nadia-search-and-read-entry.spec.ts | passed | bug fixed | s8-targetSize-6 now holds: record it as held in the trace
+nadia-search-and-read-entry.spec.ts | passed | bug fixed | s8-targetSize-8 now holds: record it as held in the trace
+tom-find-contact-docs.spec.ts | timedOut | (none)
+tom-lookup-metta.spec.ts | timedOut | (none)
+tom-open-feedback.spec.ts | passed | (none)
+TOTAL known bug=0 bug fixed=2 failed tests=3
+NOTE: arjun-search-metta-inflected timed out in this full run (the local WebKit suggestion dropdown covered the result link). Three reruns of that test alone passed, each with "bug fixed s4-targetSize-1".
+NOTE: tom-find-contact-docs fails at s2: the envelope link's accessible name is now "Email updates" (F3 aria-label), the test looks for "📧". Expected change.
+NOTE: tom-lookup-metta cannot start locally (same as baseline); its size checks are covered by measure.json.

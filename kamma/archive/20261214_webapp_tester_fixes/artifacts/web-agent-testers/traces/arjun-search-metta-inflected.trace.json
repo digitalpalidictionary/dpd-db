@@ -1,0 +1,111 @@
+{
+  "schema": "ecr.trace/0",
+  "id": "arjun-search-metta-inflected",
+  "adapter": {
+    "id": "web-playwright",
+    "version": "0.1.0"
+  },
+  "persona": {
+    "id": "arjun",
+    "profile": "Student, 20, impatient, taps the first thing that looks clickable, increased contrast on.",
+    "goal": "Reach the main action of the site as fast as possible and report what slows him down.",
+    "locale": "en-IN",
+    "context": {
+      "device": "Galaxy S24",
+      "increaseContrast": true
+    }
+  },
+  "params": [],
+  "invariants": [],
+  "steps": [
+    {
+      "id": "s1",
+      "action": {
+        "kind": "goto",
+        "path": "/"
+      },
+      "checkpoints": [],
+      "intent": "Open the site",
+      "evidence": {
+        "screen": "runs/arjun/057.png"
+      }
+    },
+    {
+      "id": "s2",
+      "action": {
+        "kind": "fill",
+        "target": {
+          "role": "textbox",
+          "name": "search"
+        },
+        "text": "mettā"
+      },
+      "checkpoints": [],
+      "evidence": {
+        "screen": "runs/arjun/058.png"
+      }
+    },
+    {
+      "id": "s3",
+      "action": {
+        "kind": "press",
+        "key": "Enter"
+      },
+      "checkpoints": [],
+      "evidence": {
+        "screen": "runs/arjun/061.png"
+      }
+    },
+    {
+      "id": "s4",
+      "action": {
+        "kind": "click",
+        "target": {
+          "role": "link",
+          "name": "mettā",
+          "nth": 0
+        }
+      },
+      "checkpoints": [
+        {
+          "id": "s4-targetSize-1",
+          "check": {
+            "kind": "targetSize",
+            "target": {
+              "role": "link",
+              "name": "grammar",
+              "nth": 2
+            }
+          },
+          "observed": "failed"
+        },
+        {
+          "id": "s4-url-2",
+          "check": {
+            "kind": "url",
+            "path": "/?tab=dpd&q=mett%C4%81#mett%C4%81"
+          }
+        },
+        {
+          "id": "s4-visible-3",
+          "check": {
+            "kind": "visible",
+            "target": {
+              "text": "grammar: mettā"
+            }
+          }
+        }
+      ],
+      "evidence": {
+        "screen": "runs/arjun/063.png"
+      }
+    }
+  ],
+  "evidence": {
+    "origin": "https://dpdict.net"
+  },
+  "provenance": {
+    "exploredAt": "2026-12-14T13:14:45.425Z",
+    "agent": "web-agent-testers (Claude Code)"
+  }
+}
