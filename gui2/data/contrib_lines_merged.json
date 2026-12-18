@@ -40,5 +40,8 @@
     "variant_readings_cjyeh.tsv": [
         "āḷambo\tāḷambara",
         "sujaka\tbhujaka"
+    ],
+    "spelling_mistakes_cjyeh.tsv": [
+        "mapacāyanti\tapacāyanti"
     ]
 }
