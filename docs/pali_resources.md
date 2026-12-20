@@ -78,7 +78,7 @@ The first ten have DPD built in, so every word is one tap from a definition.
 </div>
 
 <div class="res" data-p="web" markdown>
-[Reading Faithfully](https://readingfaithfully.org/){target="_blank"}: a guide to building a daily sutta-reading habit, with an overview of the different translators. Its [Sutta Finder](https://name.readingfaithfully.org/){target="_blank"} finds a discourse by name.
+[Reading Faithfully](https://readingfaithfully.org/){target="_blank"}: a guide to building a daily sutta-reading habit, with an overview of the different translators. Its [Comprehensive Index of Pāḷi Suttas](https://index.readingfaithfully.org/){target="_blank"} lists the topics, words, people, similes and titles found in the suttas, with links to the suttas.
 </div>
 
 <div class="res" data-p="web" markdown>
