@@ -53,44 +53,11 @@ Multiple kamma threads regularly run against this repo in the same working tree 
 
 ## Database Model (`db/models.py`)
 
-| Class | Table | Purpose |
-|---|---|---|
-| `DpdHeadword` | `dpd_headwords` | Main entries — ~60 columns + many `@cached_property` helpers |
-| `DpdRoot` | `dpd_roots` | Pāḷi verbal roots |
-| `Lookup` | `lookup` | Fast index — every inflected form → headword IDs |
-| `SuttaInfo` | `sutta_info` | Sutta metadata (SC, CST, BJT links) |
-| `InflectionTemplates` | `inflection_templates` | Stem/ending grids for inflection tables |
-| `FamilyRoot` | `family_root` | Root family groupings with HTML |
-| `FamilyWord` | `family_word` | Word family groupings |
-| `FamilyCompound` | `family_compound` | Compound family groupings |
-| `FamilyIdiom` | `family_idiom` | Idiom groupings |
-| `FamilySet` | `family_set` | Thematic set groupings |
-| `BoldDefinition` | `bold_definitions` | Bold-text definitions from commentaries |
-| `DbInfo` | `db_info` | Key-value store for metadata and cached sets |
-
-- `DpdHeadword` relationships: `.rt` → `DpdRoot`, `.fr` → `FamilyRoot`, `.fw` → `FamilyWord`, `.it` → `InflectionTemplates`, `.su` → `SuttaInfo`
-- Key columns: `id`, `lemma_1` (unique), `pos`, `meaning_1`, `root_key`, `family_root`, `family_compound`, `stem`, `pattern`, `inflections`, `inflections_html`, `construction`
-- JSON pack/unpack: many string columns store JSON — access via `foo_pack(list)` / `foo_unpack` (e.g. `headwords_pack` on `Lookup`).
 - **Empty-string gotcha:** `DpdHeadword.inflections_list_all` yields `""` entries when either inflections column is empty — filter empty strings before using inflections as dict keys or set members.
 - **Contributor corpus is slim:** when `is_headless_server()` is true, `DatabaseManager.load_corpus()` loads only `CONTRIBUTOR_CORPUS_COLUMNS` (plus `freq_data` for headwords with an empty `meaning_1`), and the inflection sets are `HashedWords` (membership only). A new corpus consumer that reads another column must add it there, or it lazy-loads or raises on a contributor server.
 - Driving the live gui2 from the laptop: `playwright-cli attach --extension=chrome` (owner's Chrome, token in `PLAYWRIGHT_MCP_EXTENSION_TOKEN`), then `eval` a click on `flt-semantics-placeholder` so the Flutter page exposes text. Every open page adds a session and its memory, so keep one.
 - Full column docs: `docs/technical/dpd_headwords_table.md`.
 - Weekly, or whenever the model changes, check `db/models.py` matches `docs/technical/dpd_headwords_table.md`. Same cadence for the tree vs `docs/technical/project_folder_structure.md`.
-
-## Shared Tools
-
-**`tools/db_helpers.py`** — `get_db_session(db_path)` returns a Session (exits with error if missing); `create_db_if_not_exists(db_path)`; `create_tables(db_path)`; `get_column_names(table_class)` → `list[str]`.
-```python
-from db.db_helpers import get_db_session
-db = get_db_session(Path("dpd.db"))
-```
-
-**`tools/configger.py`** — reads/writes `config.ini`. `config_read(section, option)` → `str | None`; `config_update(section, option, value)`; `config_test(section, option, value)` → `bool`. Sections: `version`, `regenerate`, `deconstructor`, `gui`, `goldendict`, `dictionary`, `exporter`, `apis`, `anki`, `simsapa`, `tpr`.
-
-**`tools/printer.py`** — coloured console output with timing (`from tools.printer import printer as pr`).
-- Timers: `pr.tic()` / `pr.toc()` (main clock), `pr.bip()` / `pr.bop()` (mini clock, returns elapsed string), `pr.print_bop()`.
-- Need an ending — follow with `pr.yes(msg)` or `pr.no(msg)` (right-aligned, max 8 chars): `pr.green_tmr()`, `pr.cyan_tmr()`, `pr.white_tmr()`.
-- Standalone: `pr.yellow_title()`, `pr.green_title()`, `pr.green()`, `pr.cyan()`, `pr.white()`, `pr.red()`, `pr.amber()`, `pr.counter(counter, total, word)`, `pr.summary(key, value)`.
 
 ## Go
 - `go_modules/` has many `package main` directories. Never `go build ./go_modules/<single-package-path>/` — with no `-o` and one main target, Go writes a multi-MB binary into the repo root. Use `go build ./go_modules/...` or `go vet`, or pass `-o <scratchpad-path>`.
