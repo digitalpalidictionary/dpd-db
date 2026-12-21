@@ -884,6 +884,13 @@ class SuttaInfo(Base):
             return None
 
     @cached_property
+    def sc_now_link(self) -> str | None:
+        if self.sc_code:
+            return f"https://suttacentral.now/{self.sc_code.lower()}/en/sujato"
+        else:
+            return None
+
+    @cached_property
     def dhamma_gift(self) -> str | None:
         if self.sc_code:
             return f"https://dhamma.gift/{self.sc_code.lower()}"

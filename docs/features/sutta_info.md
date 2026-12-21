@@ -71,6 +71,7 @@ This section contains all information relevant to the Sutta Central website.
 | **TBW Legacy** | Link to the TBW Legacy website. Hidden by default; opt in locally with `[dictionary] show_tbw = yes` in `config.ini` |
 | **Dhamma.gift** | Link to the Dhamma.gift website |
 | **SC Express** | Link to the SC Express website |
+| **SC Now** | Link to the SC Now website |
 | **SC Voice** | Link to the SC Voice website | 
 
 ## Buddha Jayanti Tipiṭaka (BJT)

@@ -293,3 +293,30 @@ def test_dpd_headword_renders_each_set_once_with_working_button(
     assert f'id="{target}"' in html
     for family_set in d.fs:
         assert html.count(family_set.html) == 1
+
+
+def test_dpd_headword_shows_sc_now_row_between_express_and_voice() -> None:
+    su = SuttaInfo()
+    su.dpd_sutta = "devatāsaṃyutta"
+    su.dpd_code = "SN1"
+    su.book_code = "SN"
+    su.sc_code = "SN1.1"
+
+    html = _render_template(su)
+
+    assert (
+        '<a href="https://suttacentral.now/sn1.1/en/sujato" target="_blank">'
+        "https://suttacentral.now/sn1.1/en/sujato</a>"
+    ) in html
+    assert html.index("SC Express") < html.index("SC Now") < html.index("SC Voice")
+
+
+def test_dpd_headword_has_no_sc_now_row_without_sc_code() -> None:
+    su = SuttaInfo()
+    su.dpd_sutta = "devatāsaṃyutta"
+    su.dpd_code = "SN1"
+    su.book_code = "SN"
+
+    html = _render_template(su)
+
+    assert "SC Now" not in html

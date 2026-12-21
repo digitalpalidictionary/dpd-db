@@ -604,3 +604,5 @@
 - 2026-12-14 [WORKFLOW] The webapp makes its file version tag at server start, so a changed style file stays cached on a phone until the server restarts. Restart before a phone test, or reload with the cache off.
 - 2026-12-14 [POSITIVE] Driving the owner's phone worked well: adb reverse for the local server, screencap for pictures, Chrome remote debugging for sizes. It found the Chrome bottom-bar problem that code reading could not.
 - 2026-12-14 [WORKFLOW] Kill a test server by the pids from ps, excluding my own bash -c line; a pattern kill took out the shell once.
+- 2026-12-21 [WORKFLOW] scx_integrations: SC Express was already in all five link lists. A sweep for the existing sibling (`sc_express_link`) found every place, so only SC Now was new. Sweep for the sibling, not the product name.
+- 2026-12-21 [WORKFLOW] scx_integrations: `++v++` key markup needs `pymdownx.keys`, which the docs build does not enable. Check mkdocs.yaml extensions before using new Markdown syntax.

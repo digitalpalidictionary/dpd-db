@@ -5,12 +5,13 @@ import types
 
 import pytest
 
-sys.modules.setdefault(
-    "aksharamukha",
-    types.SimpleNamespace(
-        transliterate=types.SimpleNamespace(process=lambda *args, **kwargs: "")
-    ),
+_aksharamukha = types.ModuleType("aksharamukha")
+setattr(
+    _aksharamukha,
+    "transliterate",
+    types.SimpleNamespace(process=lambda *args, **kwargs: ""),
 )
+sys.modules.setdefault("aksharamukha", _aksharamukha)
 
 from db.models import SuttaInfo
 
@@ -222,3 +223,16 @@ def test_sutta_info_sc_vagga_link_samyutta_with_range_sc_code() -> None:
         su.sc_vagga_link
         == "https://suttacentral.net/pitaka/sutta/linked/sn/sn-salayatanavaggasamyutta/sn39"
     )
+
+
+def test_sutta_info_sc_now_link_is_the_lowercased_english_sujato_page() -> None:
+    su = SuttaInfo()
+    su.sc_code = "SN12.2"
+    assert su.sc_now_link == "https://suttacentral.now/sn12.2/en/sujato"
+
+
+def test_sutta_info_sc_now_link_is_none_without_sc_code() -> None:
+    su = SuttaInfo()
+    assert su.sc_now_link is None
+    su.sc_code = ""
+    assert su.sc_now_link is None

@@ -478,6 +478,18 @@
         </tr>
         {% endif %}
 
+        {% if d.su.sc_now_link %}
+        <tr>
+            <th>
+                SC Now
+            </th>
+            <td>
+                <a href="{{ d.su.sc_now_link }}" target="_blank">{{
+                    d.su.sc_now_link }}</a>
+            </td>
+        </tr>
+        {% endif %}
+
         {% if d.su.sc_voice_link %}
         <tr>
             <th>

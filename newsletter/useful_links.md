@@ -22,6 +22,7 @@ DPD is integrated into these apps:
 [Pāli Practice](https://www.dhammabytes.org/pali-practice/): [Win | Mac | Linux](https://github.com/DhammaBytes/PaliPractice/releases) | [Android](https://play.google.com/store/apps/details?id=org.dhammabytes.palipractice) | [iOS](https://apps.apple.com/us/app/p%C4%81li-practice/id6742040410)
 [Simsapa Dhamma Reader](https://simsapa.github.io/) | [Docs](https://digitalpalidictionary.github.io/integrations/simsapa/)
 [sutamaya](https://sutamaya.org/): [Web](https://app.sutamaya.org/) | [iOS](https://apps.apple.com/app/id6812033523) | [Android](https://play.google.com/store/apps/details?id=org.sutamaya.app) | [Docs](https://digitalpalidictionary.github.io/integrations/sutamaya/)
+[SuttaCentral Express](https://suttacentral.express/): [Web](https://suttacentral.express/) | [Windows | Mac | Linux | Android](https://github.com/benmneb/suttacentral-static/releases/latest) | [Docs](https://digitalpalidictionary.github.io/integrations/sutta_central_express/)
 [Tipiṭaka Pali Reader](https://americanmonk.org/tipitaka-pali-reader/): [All Operating Systems](https://americanmonk.org/tipitaka-pali-reader/) | [Docs](https://digitalpalidictionary.github.io/integrations/tpr/)
 
 **Websites**
@@ -30,6 +31,7 @@ DPD is integrated into these websites:
 [A Collated Tipiṭaka](https://collated-tipitaka.net) | [Docs](https://digitalpalidictionary.github.io/integrations/collated_tipitaka/)
 [Dhamma.gift website](https://dhamma.gift/) | [Docs](https://digitalpalidictionary.github.io/integrations/dhamma_gift/)
 [ePitaka website](https://epitaka.org/)
+[SuttaCentral Now website](https://suttacentral.now/) | [Docs](https://digitalpalidictionary.github.io/integrations/sutta_central_now/)
 [SuttaCentral Voice](https://www.sc-voice.net/)
 [SuttaCentral website](https://suttacentral.net/) | [Docs](https://digitalpalidictionary.github.io/integrations/sutta_central/)
 [The Buddha's Words website](https://thebuddhaswords.net/home/index.html) | [Docs](https://digitalpalidictionary.github.io/integrations/tbw/)
