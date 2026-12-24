@@ -165,14 +165,12 @@ class Pass2AddView(ft.Column, PopUpMixin):
             "",
             autofocus=True,
             border=field_border(color=ft.Colors.BLUE_200),
-            expand_loose=True,
-            expand=True,
             hint_style=ft.TextStyle(color=LABEL_COLOUR, size=10),
             hint_text="Enter ID or Lemma",
             on_submit=self._click_edit_headword,
             on_blur=self._disable_id_field_autofocus,
             text_size=14,
-            width=400,
+            width=190,
         )
         # Record the id field like the Dpd* editor fields do, so it can be
         # restored as the last-used field when the tab regains focus.
@@ -216,8 +214,7 @@ class Pass2AddView(ft.Column, PopUpMixin):
             hint_text="History",
             hint_style=ft.TextStyle(color=ft.Colors.BLUE_200),
             options=[],
-            expand=True,
-            expand_loose=True,
+            width=190,
             border=field_border(),
             text_size=14,
             on_select=self._handle_history_selection,
@@ -273,6 +270,7 @@ class Pass2AddView(ft.Column, PopUpMixin):
                         ],
                         spacing=10,
                         alignment=ft.MainAxisAlignment.START,
+                        wrap=True,
                     ),
                     ft.Row([self._message_field, self._filter_radios]),
                 ],

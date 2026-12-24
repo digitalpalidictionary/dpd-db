@@ -96,6 +96,11 @@ class RootsTabView(ft.Column):
                     ("root_has_verb", 1),
                     ("root_group", 1),
                     ("root_sign", 1),
+                ],
+            ),
+            self._make_group_row(
+                "",
+                [
                     ("root_meaning", 2),
                     ("root_example", 2),
                 ],

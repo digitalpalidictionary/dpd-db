@@ -10,7 +10,7 @@ import pytest
 import gui2.dpd_fields
 import gui2.field_help
 from gui2.dpd_fields import DpdFields
-from gui2.dpd_fields_classes import DpdTextField
+from gui2.dpd_fields_classes import DpdText, DpdTextField
 from gui2.field_help import (
     HELP_PATH,
     MAX_HELP_LENGTH,
@@ -207,3 +207,14 @@ def test_get_field_help_reads_the_file_only_once(
 
     path.write_text('{"pos": "second"}', encoding="utf-8")
     assert get_field_help("pos") == "first"
+
+
+def test_main_and_add_fields_share_the_width_two_to_one() -> None:
+    fake_self = SimpleNamespace(
+        fields={"x": DpdTextField(name="x"), "x_add": DpdText()},
+        transfer_add_value=lambda *args: None,
+    )
+
+    DpdFields._create_field_row(fake_self, "x", True)  # type: ignore[arg-type]
+    assert fake_self.fields["x"].expand == 2
+    assert fake_self.fields["x_add"].expand == 1

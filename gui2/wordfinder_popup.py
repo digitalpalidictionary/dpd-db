@@ -55,6 +55,8 @@ class WordFinderPopup:
             border_radius=20,
             width=1350,
             height=1000,  # Reduced to ensure it fits within screen bounds
+            expand=True,
+            expand_loose=True,
             bgcolor=ft.Colors.GREY_900,  # Darker background for results
         )
 
@@ -72,6 +74,7 @@ class WordFinderPopup:
                                 self.clear_button,
                                 self.search_type_dropdown,
                             ],
+                            wrap=True,
                             spacing=10,
                         ),
                         self.results_container,

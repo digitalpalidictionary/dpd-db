@@ -224,6 +224,7 @@ class DpdExampleField(ft.Column):
                 ],
                 spacing=0,
                 visible=False,
+                wrap=True,
             )
 
             # Action buttons row (initially hidden)
@@ -274,6 +275,7 @@ class DpdExampleField(ft.Column):
                 alignment=ft.MainAxisAlignment.START,
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
                 visible=False,
+                wrap=True,
             )
 
         self.controls = []
