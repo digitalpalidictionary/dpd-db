@@ -76,7 +76,6 @@ class Pass2PreProcessView(ft.Column):
             width=400,
             color=HIGHLIGHT_COLOUR,
             border=field_border(),
-            expand=True,
             read_only=True,
         )
         self.search_bar = ft.SearchBar(
@@ -153,6 +152,7 @@ class Pass2PreProcessView(ft.Column):
 
         top_fixed_section_controls = [
             ft.Row(
+                wrap=True,
                 controls=[
                     self.books_dropdown,
                     ft.Button(

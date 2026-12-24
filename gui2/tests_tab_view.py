@@ -121,6 +121,8 @@ class TestsTabView(ft.Column):
         self.test_name_input = ft.TextField(
             border=field_border(),
             width=920,
+            expand=True,
+            expand_loose=True,
             label_style=TEXT_FIELD_LABEL_STYLE,
             text_style=ft.TextStyle(color=ft.Colors.WHITE),
         )
@@ -139,6 +141,8 @@ class TestsTabView(ft.Column):
                 "search_column": ft.Dropdown(
                     border=field_border(),
                     width=COLUMN_WIDTH,
+                    expand=True,
+                    expand_loose=True,
                     label_style=TEXT_FIELD_LABEL_STYLE,
                     options=self.dpd_column_options,
                     editable=True,
@@ -150,6 +154,8 @@ class TestsTabView(ft.Column):
                 "search_sign": ft.Dropdown(
                     border=field_border(),
                     width=COLUMN_WIDTH,
+                    expand=True,
+                    expand_loose=True,
                     options=[ft.dropdown.Option(logic) for logic in LOGIC_OPTIONS],
                     label_style=TEXT_FIELD_LABEL_STYLE,
                     text_style=ft.TextStyle(size=12),
@@ -160,6 +166,8 @@ class TestsTabView(ft.Column):
                 "search_string": ft.TextField(
                     border=field_border(),
                     width=COLUMN_WIDTH,
+                    expand=True,
+                    expand_loose=True,
                     label_style=TEXT_FIELD_LABEL_STYLE,
                     text_size=12,
                 ),
@@ -170,6 +178,8 @@ class TestsTabView(ft.Column):
         self.display_1_input = ft.Dropdown(
             border=field_border(),
             width=COLUMN_WIDTH,
+            expand=True,
+            expand_loose=True,
             label_style=TEXT_FIELD_LABEL_STYLE,
             options=self.dpd_column_options,
             editable=True,
@@ -181,6 +191,8 @@ class TestsTabView(ft.Column):
         self.display_2_input = ft.Dropdown(
             border=field_border(),
             width=COLUMN_WIDTH,
+            expand=True,
+            expand_loose=True,
             label_style=TEXT_FIELD_LABEL_STYLE,
             options=self.dpd_column_options,
             editable=True,
@@ -192,6 +204,8 @@ class TestsTabView(ft.Column):
         self.display_3_input = ft.Dropdown(
             border=field_border(),
             width=COLUMN_WIDTH,
+            expand=True,
+            expand_loose=True,
             label_style=TEXT_FIELD_LABEL_STYLE,
             options=self.dpd_column_options,
             editable=True,
@@ -255,6 +269,8 @@ class TestsTabView(ft.Column):
             border=field_border(),
             label="Notes",
             width=920,
+            expand=True,
+            expand_loose=True,
             label_style=TEXT_FIELD_LABEL_STYLE,
             text_size=12,
         )
@@ -322,6 +338,7 @@ class TestsTabView(ft.Column):
                 [
                     ft.Row(height=10),
                     ft.Row(
+                        wrap=True,
                         controls=[
                             self.run_tests_button,
                             self.test_direction_button,
@@ -379,6 +396,7 @@ class TestsTabView(ft.Column):
                     alignment=ft.MainAxisAlignment.START,
                 ),
                 ft.Row(
+                    wrap=True,
                     controls=[
                         ft.Text("", width=LABEL_WIDTH),
                         self.error_column_input,
@@ -391,7 +409,6 @@ class TestsTabView(ft.Column):
                 ),
                 ft.Row(
                     controls=[ft.Text("", width=LABEL_WIDTH), self.notes_input],
-                    width=900,
                 ),
                 ft.Divider(),
                 ft.Row(
@@ -407,6 +424,7 @@ class TestsTabView(ft.Column):
             content=ft.Column(
                 [
                     ft.Row(
+                        wrap=True,
                         controls=[
                             ft.Text("displaying", color=LIGHT_BLUE),
                             self.test_results_redux_text,

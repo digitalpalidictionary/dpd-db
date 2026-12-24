@@ -237,6 +237,7 @@ class FilterTabView(ft.Column):
             multiline=False,
             on_submit=self._apply_filters_clicked,
         )
+        initial_regex_input.expand_loose = True
         initial_regex_input.hint_text = "enter regex"
         initial_regex_input.hint_style = ft.TextStyle(color=LABEL_COLOUR, size=10)
 
@@ -258,7 +259,7 @@ class FilterTabView(ft.Column):
         self.filter_rows.append(initial_filter_row)
 
         self.data_filters_container = ft.Column(
-            [initial_filter_row, ft.Row([self._add_filter_button()])]
+            [initial_filter_row, ft.Row([self._add_filter_button()])], expand=True
         )
         return self.data_filters_container
 
@@ -279,6 +280,7 @@ class FilterTabView(ft.Column):
             multiline=False,
             on_submit=self._apply_filters_clicked,
         )
+        new_regex_input.expand_loose = True
         new_regex_input.hint_text = "enter regex"
         new_regex_input.hint_style = ft.TextStyle(color=LABEL_COLOUR, size=10)
 
@@ -471,7 +473,9 @@ class FilterTabView(ft.Column):
                 self.save_preset_button,
                 self.rename_preset_button,
                 self.delete_preset_button,
-            ]
+            ],
+            wrap=True,
+            expand=True,
         )
 
     def _apply_filters_clicked(self, e: ft.ControlEvent | None) -> None:

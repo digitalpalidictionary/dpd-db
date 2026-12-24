@@ -507,6 +507,9 @@ class DpdFields(PopUpMixin):
         if include_add_fields:
             add_field = self.fields.get(f"{field_name}_add")
             if add_field:
+                # share the free width: main 2, suggestion 1
+                main_field.expand = 2
+                add_field.expand = 1
                 # Create the button initially disabled
                 transfer_btn = ft.IconButton(
                     icon=ft.Icons.ARROW_BACK,

@@ -102,6 +102,7 @@ class DpdCommentaryField(ft.Column):
             ],
             spacing=0,
             visible=False,  # Initially hidden
+            wrap=True,
         )
 
         self.controls = [
