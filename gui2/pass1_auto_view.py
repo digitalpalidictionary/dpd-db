@@ -121,6 +121,7 @@ class Pass1AutoView(ft.Column):
                     ft.Column(
                         controls=[
                             ft.Row(
+                                wrap=True,
                                 controls=[
                                     self.books_dropdown,
                                     self.ai_model_dropdown,

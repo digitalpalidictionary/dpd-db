@@ -202,6 +202,7 @@ class CompoundTypeTabView(ft.Column):
                 ft.Button("←", on_click=self._on_prev_tsv_rule),
                 ft.Button("→ TSV", on_click=self._on_next_tsv_rule),
             ],
+            wrap=True,
             spacing=8,
         )
         message_row = ft.Row([self._message_field], spacing=8)

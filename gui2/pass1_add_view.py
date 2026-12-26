@@ -87,8 +87,7 @@ class Pass1AddView(ft.Column, PopUpMixin):
             hint_text="History",
             hint_style=ft.TextStyle(color=ft.Colors.BLUE_200),
             options=[],
-            expand=True,
-            expand_loose=True,
+            width=250,
             border=field_border(),
             text_size=14,
             on_select=self._handle_history_selection,
@@ -128,6 +127,7 @@ class Pass1AddView(ft.Column, PopUpMixin):
             content=ft.Column(
                 controls=[
                     ft.Row(
+                        wrap=True,
                         controls=[
                             self.books_dropdown,
                             ft.Button(
@@ -210,6 +210,7 @@ class Pass1AddView(ft.Column, PopUpMixin):
                                 width=BUTTON_WIDTH,
                             ),
                         ],
+                        wrap=True,
                     ),
                     ft.Row(
                         [
@@ -244,6 +245,7 @@ class Pass1AddView(ft.Column, PopUpMixin):
                                 width=BUTTON_WIDTH,
                             ),
                         ],
+                        wrap=True,
                     ),
                 ],
                 spacing=10,

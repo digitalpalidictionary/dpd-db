@@ -90,6 +90,7 @@ class TranslationsView(ft.Column):
             content=ft.Column(
                 controls=[
                     ft.Row(
+                        wrap=True,
                         controls=[
                             self.language_dropdown,
                             self.search_term_field,
