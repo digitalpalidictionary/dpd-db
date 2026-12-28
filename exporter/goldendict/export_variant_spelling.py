@@ -5,6 +5,7 @@ import csv
 from jinja2 import Environment
 from minify_html import minify
 
+from tools.dictionary_translator import Translator
 from tools.goldendict_exporter import DictEntry
 from tools.niggahitas import add_niggahitas
 from tools.paths import ProjectPaths
@@ -16,12 +17,13 @@ from tools.utils import (
     squash_whitespaces,
     sum_rendered_sizes,
 )
-from exporter.jinja2_env import get_jinja2_env
+from exporter.goldendict.ui_translations import make_jinja_env
 from exporter.goldendict.data_classes import SeeData, SpellingData, VariantData
 
 
 def generate_variant_spelling_html(
     pth: ProjectPaths,
+    translator: Translator | None = None,
 ) -> tuple[list[DictEntry], RenderedSizes]:
     """Generate html for see entries, variant readings and spelling corrections."""
 
@@ -29,7 +31,7 @@ def generate_variant_spelling_html(
 
     rendered_sizes: list[RenderedSizes] = []
 
-    jinja_env = get_jinja2_env("exporter/goldendict/templates")
+    jinja_env = make_jinja_env(translator)
 
     see_dict = test_and_make_see_dict(pth)
     variant_dict = test_and_make_variant_dict(pth)

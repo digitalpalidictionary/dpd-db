@@ -664,6 +664,9 @@ class ProjectPaths:
         self.template_changed_path = base_dir / "shared_data/changed_templates"
         self.user_dict_path = base_dir / "shared_data/user_dictionary.txt"
 
+        # shared_data/translations
+        self.translations_dir = base_dir / "shared_data/translations"
+
         # shared_data/deconstructor
         self.decon_checked = base_dir / "shared_data/deconstructor/checked.csv"
         self.decon_exceptions = base_dir / "shared_data/deconstructor/exceptions.tsv"

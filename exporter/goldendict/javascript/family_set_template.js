@@ -12,7 +12,7 @@ function makeFamilySets(data) {
     html += `<p class="heading" id="${lemmaTag}_set_top">jump to: `;
     familySetList.forEach((item) => {
       itemLink = item.replace(/ /g, "_");
-      html += `<a class="jump" href="#${lemmaTag}_set_${itemLink}">${item}</a>. `;
+      html += `<a class="jump" href="#${lemmaTag}_set_${itemLink}">${family_set_json[item].name || item}</a>. `;
     });
     html += `</p>`;
   }
@@ -20,16 +20,17 @@ function makeFamilySets(data) {
   familySetList.forEach((setName) => {
     fc = family_set_json[setName];
     const setTag = setName.replace(/ /g, "_");
+    const setLabel = fc.name || setName; // "name" only exists in translated builds
 
     if (familySetList.length > 1) {
       html += `<p class="heading underlined overlined" `;
       html += `id=${lemmaTag}_set_${setTag}>`;
-      html += `<b>${lemma}</b> belongs to the set of <b>${setName}</b>`;
+      html += `<b>${lemma}</b> belongs to the set of <b>${setLabel}</b>`;
       html += `<a class="jump" href="#${lemmaTag}_set_top"> ⤴</a></p>`;
     } else if (familySetList.length == 1) {
       html += `<p class="heading underlined" `;
       html += `id=${lemmaTag}_set_top>`;
-      html += `<b>${lemma}</b> belongs to the set of <b>${setName}</b></p>`;
+      html += `<b>${lemma}</b> belongs to the set of <b>${setLabel}</b></p>`;
     }
 
     //// table

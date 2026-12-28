@@ -6,6 +6,7 @@ from minify_html import minify
 from sqlalchemy.orm import Session
 
 from db.models import DpdRoot, FamilyRoot
+from tools.dictionary_translator import Translator
 from tools.goldendict_exporter import DictEntry
 from tools.niggahitas import add_niggahitas
 from tools.paths import ProjectPaths
@@ -16,7 +17,7 @@ from tools.utils import (
     extract_body,
     squash_whitespaces,
 )
-from exporter.jinja2_env import get_jinja2_env
+from exporter.goldendict.ui_translations import make_jinja_env
 from exporter.goldendict.data_classes import RootsData
 
 
@@ -24,6 +25,7 @@ def generate_root_html(
     db_session: Session,
     pth: ProjectPaths,
     roots_count_dict: dict[str, int],
+    translator: Translator | None = None,
 ) -> tuple[list[DictEntry], RenderedSizes]:
     """compile html components for each pali root"""
 
@@ -31,7 +33,7 @@ def generate_root_html(
     size_dict = default_rendered_sizes()
     root_data_list: list[DictEntry] = []
 
-    jinja_env = get_jinja2_env("exporter/goldendict/templates")
+    jinja_env = make_jinja_env(translator)
     template = jinja_env.get_template("dpd_root.jinja")
 
     roots_db = db_session.query(DpdRoot).all()
@@ -44,7 +46,7 @@ def generate_root_html(
         frs = frs_by_root.get(r.root, [])
 
         # Use ViewModel
-        data = RootsData(r, roots_count_dict, pth, jinja_env, frs)
+        data = RootsData(r, roots_count_dict, pth, jinja_env, frs, translator)
 
         html = template.render(d=data)
 

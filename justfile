@@ -171,6 +171,14 @@ mkdocs:
 export-goldendict:
     uv run python exporter/goldendict/main.py
 
+# Translate new or changed English text, e.g. just translate vi (resumable)
+translate lang:
+    uv run python scripts/build/translate_dictionary.py --lang {{lang}}
+
+# Export GoldenDict and MDict in another language, e.g. just export-goldendict-lang vi
+export-goldendict-lang lang:
+    uv run python exporter/goldendict/main.py --lang {{lang}}
+
 # Export Kindle format only
 export-kindle:
     uv run python exporter/kindle/kindle_exporter.py

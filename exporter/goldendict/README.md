@@ -19,3 +19,11 @@ This subsystem follows a "Pre-Rendered Component" architecture:
 
 ## Interface
 - **Full Export:** `uv run python exporter/goldendict/main.py`
+- **Vietnamese Export:** `uv run python exporter/goldendict/main.py --lang vi`
+
+## Translated Export
+`--lang vi` builds a second dictionary, `dpd-vi`, next to the English one. All text for a language is in `shared_data/translations/<lang>/`; the README there explains the files and how to add a language.
+
+Database text without a translation stays in English. Grammatical abbreviations, frequency table headings, the bibliography, thanks and citation pages are always English, and the English to Pāḷi entries are left out.
+
+GoldenDict shows all active dictionaries on one page, and every build uses the same element ids and script names. Keep `dpd` and a translated build in separate groups, or the buttons of one will open the panels of the other.
