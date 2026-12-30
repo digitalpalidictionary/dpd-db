@@ -9,6 +9,8 @@ import pytest
 from db.db_helpers import get_db_session
 from db.models import DpdHeadword, FamilyRoot, FamilyWord
 from exporter.goldendict.export_dpd import (
+    DpdHeadwordDbParts,
+    DpdHeadwordRenderData,
     _dedupe_keys,
     _iter_dpd_row_pages,
     _lookup_family_compounds,
@@ -17,6 +19,7 @@ from exporter.goldendict.export_dpd import (
     render_pali_word_dpd_html,
 )
 from db.models import FamilyCompound, FamilyIdiom, FamilySet
+from exporter.goldendict.ui_translations import make_jinja_env
 from exporter.jinja2_env import get_jinja2_env
 from tools.date_and_time import year_month_day_dash
 from tools.exporter_functions import (
@@ -24,6 +27,7 @@ from tools.exporter_functions import (
     get_family_idioms,
     get_family_set,
 )
+from tools.dictionary_translator import Translator, load_language
 from tools.paths import ProjectPaths
 
 TEST_LEMMAS = ["akaṅkhī", "namo", "mettasutta 1"]
@@ -49,7 +53,7 @@ def db_session():
     return get_db_session(pth.dpd_db_path)
 
 
-def _build_db_parts(db, lemma: str) -> dict:
+def _build_db_parts(db, lemma: str) -> DpdHeadwordDbParts:
     row = (
         db.query(DpdHeadword, FamilyRoot, FamilyWord)
         .outerjoin(
@@ -205,3 +209,22 @@ def test_killed_worker_raises_broken_pool():
     with ProcessPoolExecutor(max_workers=1) as pool:
         with pytest.raises(BrokenProcessPool):
             list(pool.map(_self_killing_worker, [[]]))
+
+
+def test_render_translated_meaning_leaves_headword_untouched(db_session, render_data):
+    db_parts = _build_db_parts(db_session, "namo")
+    pw: DpdHeadword = db_parts["pali_word"]
+    english = pw.meaning_1
+    assert english
+    translated_env = make_jinja_env(Translator(load_language("vi"), {}))
+    data = DpdHeadwordRenderData(
+        **{**render_data, "jinja_env": translated_env},
+        translator=Translator(load_language("vi"), {english: "nghĩa thử nghiệm"}),
+    )
+    entry, _ = render_pali_word_dpd_html(db_parts, data)
+
+    assert "<b>nghĩa thử nghiệm</b>" in entry.definition_html
+    assert f"<b>{english}</b>" not in entry.definition_html
+    assert ">ngữ pháp</a>" in entry.definition_html
+    assert pw.meaning_1 == english
+    assert pw not in db_session.dirty

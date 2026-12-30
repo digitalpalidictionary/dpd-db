@@ -6,6 +6,7 @@ from jinja2 import Environment
 from minify_html import minify
 
 from tools.configger import config_read
+from tools.dictionary_translator import Translator
 from tools.goldendict_exporter import DictEntry
 from tools.paths import ProjectPaths
 from tools.version import (
@@ -24,7 +25,7 @@ from tools.utils import (
     extract_body,
     squash_whitespaces,
 )
-from exporter.jinja2_env import get_jinja2_env
+from exporter.goldendict.ui_translations import make_jinja_env
 from exporter.goldendict.data_classes import (
     AbbrevOtherData,
     AbbreviationsData,
@@ -53,21 +54,22 @@ class Help:
 
 def generate_help_html(
     pth: ProjectPaths,
+    translator: Translator | None = None,
 ) -> tuple[list[DictEntry], RenderedSizes]:
     """generating html of all help files used in the dictionary"""
     pr.green_tmr("generating help html")
 
     size_dict = default_rendered_sizes()
 
-    jinja_env = get_jinja2_env("exporter/goldendict/templates")
+    jinja_env = make_jinja_env(translator)
 
     help_data_list: list[DictEntry] = []
 
-    abbrev = add_abbrev_html(pth, jinja_env)
+    abbrev = add_abbrev_html(pth, jinja_env, translator)
     help_data_list.extend(abbrev)
     size_dict["help"] += len(str(abbrev))
 
-    help_html = add_help_html(pth, jinja_env)
+    help_html = add_help_html(pth, jinja_env, translator)
     help_data_list.extend(help_html)
     size_dict["help"] += len(str(help_html))
 
@@ -87,7 +89,7 @@ def generate_help_html(
     help_data_list.extend(citation)
     size_dict["help"] += len(str(citation))
 
-    abbrev_other = add_abbrev_other_html(pth, jinja_env)
+    abbrev_other = add_abbrev_other_html(pth, jinja_env, translator)
     help_data_list.extend(abbrev_other)
     size_dict["help"] += len(str(abbrev_other))
 
@@ -95,14 +97,28 @@ def generate_help_html(
     return help_data_list, size_dict
 
 
+def _translate_columns(
+    rows: list[dict[str, str]],
+    columns: tuple[str, ...],
+    translator: Translator | None,
+) -> None:
+    if not translator:
+        return
+    for row in rows:
+        for column in columns:
+            row[column] = translator.text(row[column] or "")
+
+
 def add_abbrev_html(
     pth: ProjectPaths,
     jinja_env: Environment,
+    translator: Translator | None = None,
 ) -> list[DictEntry]:
     help_data_list: list[DictEntry] = []
 
     file_path = pth.abbreviations_tsv_path
     rows = read_tsv_dict(file_path)
+    _translate_columns(rows, ("meaning", "explanation"), translator)
 
     def _csv_row_to_abbreviations(x: dict[str, str]) -> Abbreviation:
         return Abbreviation(
@@ -141,10 +157,12 @@ def add_abbrev_html(
 def add_abbrev_other_html(
     pth: ProjectPaths,
     jinja_env: Environment,
+    translator: Translator | None = None,
 ) -> list[DictEntry]:
     help_data_list: list[DictEntry] = []
 
     rows = read_tsv_dict(pth.abbreviations_other_tsv_path)
+    _translate_columns(rows, ("meaning", "notes"), translator)
 
     # group by abbreviation
     grouped: dict[str, list[dict[str, str]]] = {}
@@ -189,11 +207,13 @@ def add_abbrev_other_html(
 def add_help_html(
     pth: ProjectPaths,
     jinja_env: Environment,
+    translator: Translator | None = None,
 ) -> list[DictEntry]:
     help_data_list: list[DictEntry] = []
 
     file_path = pth.help_tsv_path
     rows = read_tsv_dict(file_path)
+    _translate_columns(rows, ("meaning",), translator)
 
     def _csv_row_to_help(x: dict[str, str]) -> Help:
         return Help(

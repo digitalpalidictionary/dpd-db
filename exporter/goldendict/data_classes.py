@@ -15,8 +15,13 @@ from tools.paths import ProjectPaths
 from tools.meaning_construction import make_grammar_line
 from tools.pos import CONJUGATIONS, DECLENSIONS
 from exporter.goldendict.helpers import TODAY
+from exporter.goldendict.ui_translations import (
+    translate_inflection_heading,
+    translate_ui,
+)
 from tools.date_and_time import year_month_day_dash
 from tools.css_manager import CSSManager
+from tools.dictionary_translator import Translator
 from tools.pali_sort_key import pali_sort_key
 
 
@@ -38,8 +43,12 @@ def _render_plain_header(jinja_env: Environment, style: str) -> str:
 
 class _NewlineView:
     """Read-only view over a DpdHeadword that renders newlines as ``<br>`` on
-    display fields, without mutating the tracked ORM object. Every other
-    attribute is delegated unchanged."""
+    display fields, without mutating the tracked ORM object. `overrides` replaces
+    whole attributes, e.g. a translated meaning. Every other attribute is
+    delegated unchanged."""
+
+    _obj: DpdHeadword
+    _overrides: dict[str, str]
 
     _NL_ATTRS = frozenset(
         {
@@ -55,10 +64,15 @@ class _NewlineView:
         }
     )
 
-    def __init__(self, obj: DpdHeadword) -> None:
+    def __init__(
+        self, obj: DpdHeadword, overrides: dict[str, str] | None = None
+    ) -> None:
         object.__setattr__(self, "_obj", obj)
+        object.__setattr__(self, "_overrides", overrides or {})
 
     def __getattr__(self, name: str):
+        if name in self._overrides:
+            return self._overrides[name]
         value = getattr(self._obj, name)
         if name in self._NL_ATTRS and isinstance(value, str) and value:
             return value.replace("\n", "<br>")
@@ -81,9 +95,25 @@ class HeadwordData:
         cf_set: set[str],
         idioms_set: set[str],
         show_id: bool,
+        translator: Translator | None = None,
     ) -> None:
         self.construction_summary = i.construction_summary
-        self.i = _NewlineView(i)
+        self.grammar = make_grammar_line(i)
+        self.meaning_combo_html = i.meaning_combo_html
+        overrides: dict[str, str] = {}
+        if translator:
+            self.grammar = translator.grammar(self.grammar)
+            self.meaning_combo_html = translator.meaning_html(i)
+            overrides = {
+                "meaning_combo_html": self.meaning_combo_html,
+                "inflections_html": translate_inflection_heading(
+                    i.inflections_html, translator.language.code
+                ),
+                "notes": translator.text(i.notes).replace("\n", "<br>"),
+            }
+            rt = translator.root(rt)
+            su = translator.sutta(su)
+        self.i = _NewlineView(i, overrides)
         self.rt = rt
         self.fr = fr
         self.fw = fw
@@ -98,8 +128,6 @@ class HeadwordData:
         self.show_id = show_id
         self.today = TODAY
         self.date = year_month_day_dash()
-        self.grammar = make_grammar_line(i)
-        self.meaning_combo_html = i.meaning_combo_html
         self.declensions = DECLENSIONS
         self.conjugations = CONJUGATIONS
         self.app_name = "GoldenDict"
@@ -117,8 +145,15 @@ class RootsData:
         pth: ProjectPaths,
         jinja_env: Environment,
         frs: list[FamilyRoot],
+        translator: Translator | None = None,
     ) -> None:
-        self.r = r
+        self.r = translator.root(r) if translator else r
+        self.root_info = r.root_info
+        self.root_matrix = r.root_matrix
+        if translator:
+            lang = translator.language.code
+            self.root_info = translate_ui(translator.root_info(r), lang)
+            self.root_matrix = translate_ui(r.root_matrix, lang)
         self.pth = pth
         self.jinja_env = jinja_env
         self.today = TODAY

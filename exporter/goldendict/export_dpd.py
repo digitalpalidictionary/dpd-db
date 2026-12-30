@@ -2,7 +2,7 @@
 
 from collections.abc import Iterator
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 import jinja2
 import psutil
@@ -22,6 +22,7 @@ from db.models import (
     SuttaInfo,
 )
 from tools.configger import config_test
+from tools.dictionary_translator import Translator
 from tools.goldendict_exporter import DictEntry
 from tools.niggahitas import add_niggahitas
 from tools.paths import ProjectPaths
@@ -35,7 +36,7 @@ from tools.utils import (
     squash_whitespaces,
     sum_rendered_sizes,
 )
-from exporter.jinja2_env import get_jinja2_env
+from exporter.goldendict.ui_translations import make_jinja_env
 from exporter.goldendict.data_classes import HeadwordData
 
 
@@ -59,6 +60,7 @@ class DpdHeadwordRenderDataBase(TypedDict):
     idioms_set: set[str]
     show_id: bool
     show_tbw: bool
+    translator: NotRequired[Translator | None]
 
 
 class DpdHeadwordRenderData(DpdHeadwordRenderDataBase):
@@ -101,6 +103,7 @@ def render_pali_word_dpd_html(
         cf_set=rd["cf_set"],
         idioms_set=rd["idioms_set"],
         show_id=rd["show_id"],
+        translator=rd.get("translator"),
     )
 
     template = jinja_env.get_template("dpd_headword.jinja")
@@ -161,7 +164,7 @@ def _worker_init(
     """Worker initializer: build the jinja env and full render data once per
     worker, reused across every batch that worker handles."""
     global _WORKER_RENDER_DATA
-    jinja_env = get_jinja2_env("exporter/goldendict/templates")
+    jinja_env = make_jinja_env(render_data.get("translator"))
     # pyrefly: ignore  # jinja2 leaves Environment.globals unannotated, so its
     # value type infers as the union of jinja's own defaults; extending it is
     # the documented usage.
@@ -288,6 +291,7 @@ def generate_dpd_html(
     cf_set: set[str],
     idioms_set: set[str],
     data_limit: int = 0,
+    translator: Translator | None = None,
 ) -> tuple[list[DictEntry], RenderedSizes]:
     pr.green_title("generating dpd html")
 
@@ -315,6 +319,7 @@ def generate_dpd_html(
         "idioms_set": idioms_set,
         "show_id": show_id,
         "show_tbw": show_tbw,
+        "translator": translator,
     }
 
     # Preload the family tables once instead of 3 queries per headword.
