@@ -76,7 +76,7 @@ The Digital Pāḷi Dictionary (DPD) browser extension built with WXT framework 
 
 #### `utils/search.ts`
 **Purpose**: Single source of truth for a lookup, shared by the content script and the popout so their behaviour can't drift.
-- `searchWord(rawWord, panel)`: cleanWord → "Use GoldenDict" preference → Loading → offline GoldenDict fallback → `fetchData` → success/empty/error (API error also falls back to GoldenDict).
+- `searchWord(rawWord, panel)`: cleanWord → "Use GoldenDict" preference → Loading → `fetchData` → success/empty/error (an API error falls back to GoldenDict, as does being offline with no local server).
 - **Race guard**: a monotonic `searchGeneration` counter; a slow earlier response is dropped if a newer search has started.
 
 ### UI Components
@@ -110,7 +110,7 @@ Constructed with `{ neverMinimize?: boolean }`. The popout passes `neverMinimize
 #### `utils/api.ts`
 **Purpose**: Centralized API routing and server detection.
 - **Dynamic Probing**: Tests for local servers at `127.1.1.1:8080`, `localhost:8080`, etc., using root `GET` requests.
-- **Caching**: Probing results are cached for 1 minute to ensure performance.
+- **Caching**: Probing results are cached for 1 minute to ensure performance. Offline, a cached `dpdict.net` is ignored and the local servers are probed again.
 - **Synchronization**: Content scripts automatically sync their base URL with the background script's detection results via messaging.
 
 #### `utils/utils.ts`

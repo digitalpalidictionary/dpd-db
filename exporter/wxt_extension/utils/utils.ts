@@ -26,6 +26,12 @@ export function cleanWord(word: string): string {
   return cleaned;
 }
 
+// Chinese has no spaces, so its punctuation has to end a word, and so does the border between
+// Chinese and Pāḷi. \ud800-\udfff are the halves of rare characters. The dots \u30fb and \uff65
+// are left out because cleanWord joins Pāḷi compounds written with \u30fb.
+const CHINESE_REGEX = /[\p{Script=Han}\ud800-\udfff]/u;
+const CHINESE_PUNCTUATION_REGEX = /[\u3000-\u303f\uff00-\uff64]/;
+
 export function expandSelectionToWord(): void {
   const selection = window.getSelection();
   if (!selection || !selection.rangeCount) return;
@@ -40,7 +46,12 @@ export function expandSelectionToWord(): void {
   // Characters to stop on - SPACE is critical and must never be crossed
   // Note: Closing quotes (’ ”) are removed from stopChars so expansion includes suffixes like ”ti.
   const stopChars = /[ \t\n\r\.\,\;\:\!\?\(\)\[\]\{\}\\\/\*\&\%\$\#\@\+\=\<\>\♦—0-9]/;
-  const isStop = (char: string) => !char || stopChars.test(char);
+  const inChinese = CHINESE_REGEX.test(range.toString().trim().charAt(0));
+  const isStop = (char: string) =>
+    !char ||
+    stopChars.test(char) ||
+    CHINESE_REGEX.test(char) !== inChinese ||
+    (!inChinese && CHINESE_PUNCTUATION_REGEX.test(char));
 
   // Explicit space check - spaces should NEVER be crossed under any circumstances
   const isSpace = (char: string) => !char || /[ \t\n\r]/.test(char);

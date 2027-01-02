@@ -37,13 +37,22 @@ describe('searchWord', () => {
     expect(sendSpy).not.toHaveBeenCalled();
   });
 
-  it('falls back to GoldenDict when offline (no fetch)', async () => {
+  it('shows the answer of a local server when offline', async () => {
     setOnline(false);
+    sendSpy.mockResolvedValue({ success: true, data: { dpd_html: '<i>d</i>' } });
+    const panel = makePanel(false);
+    await searchWord('dhamma', panel);
+    expect(panel.setContent).toHaveBeenCalledWith('<hr class="dpd"><i>d</i>');
+    expect(panel.openInGoldenDict).not.toHaveBeenCalled();
+  });
+
+  it('falls back to GoldenDict when offline with no local server', async () => {
+    setOnline(false);
+    sendSpy.mockResolvedValue({ success: false, error: 'Failed to fetch' });
     const panel = makePanel(false);
     await searchWord('dhamma', panel);
     expect(panel.setText).toHaveBeenCalledWith('Loading...');
     expect(panel.openInGoldenDict).toHaveBeenCalledWith('dhamma');
-    expect(sendSpy).not.toHaveBeenCalled();
   });
 
   it('renders content on a successful lookup', async () => {

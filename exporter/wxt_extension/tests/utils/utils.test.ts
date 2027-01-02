@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { cleanWord } from '@/utils/utils';
+import { cleanWord, getSelectedWord } from '@/utils/utils';
 
 describe('cleanWord', () => {
   it('lowercases and trims', () => {
@@ -32,5 +32,39 @@ describe('cleanWord', () => {
 
   it('does not collapse short even words below the length threshold', () => {
     expect(cleanWord('koko')).toBe('koko'); // length 4 < 6
+  });
+});
+
+describe('getSelectedWord', () => {
+  // Double-click: the browser selects `picked`, and the extension expands it.
+  function doubleClick(text: string, picked: string): string | null {
+    document.body.textContent = text;
+    const node = document.body.firstChild!;
+    const start = text.indexOf(picked);
+    window.getSelection()!.setBaseAndExtent(node, start, node, start + picked.length);
+    return getSelectedWord();
+  }
+
+  it('expands over quotes inside a Pāḷi word, and stops at spaces', () => {
+    expect(doubleClick('idaṁ “jhānan”ti vuccati', 'jhānan')).toBe('“jhānan”ti');
+  });
+
+  it('stops at Chinese punctuation', () => {
+    expect(doubleClick('如是我聞。一時，佛在舍衛國，告諸比丘：「當修」', '舍衛')).toBe('佛在舍衛國');
+    expect(doubleClick('「當修八正道。」', '正道')).toBe('當修八正道');
+  });
+
+  it('keeps rare characters, which take two code units', () => {
+    expect(doubleClick('。一\u{20000}二。', '一')).toBe('一\u{20000}二');
+  });
+
+  it('stops between Chinese and Pāḷi', () => {
+    expect(doubleClick('正念sammāsati，離欲', '正念')).toBe('正念');
+    expect(doubleClick('正念sammāsati，離欲', 'sammāsati')).toBe('sammāsati');
+  });
+
+  it('still joins Pāḷi compounds written with a middle dot', () => {
+    expect(doubleClick('dhamma・cakka', 'cakka')).toBe('dhamma・cakka');
+    expect(doubleClick('dhamma·cakka', 'cakka')).toBe('dhamma·cakka');
   });
 });
