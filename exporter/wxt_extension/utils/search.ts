@@ -28,12 +28,8 @@ export async function searchWord(rawWord: string, panel: DictionaryPanel | null)
   panel?.setSearchValue(q);
   panel?.setText('Loading...');
 
-  // Offline: GoldenDict fallback instead of a doomed network call.
-  if (!navigator.onLine) {
-    panel?.openInGoldenDict(q);
-    return;
-  }
-
+  // No navigator.onLine check: a local server answers without the internet. Offline with
+  // no local server the fetch fails at once, which opens GoldenDict below.
   try {
     const response: any = await browser.runtime.sendMessage({
       action: 'fetchData',

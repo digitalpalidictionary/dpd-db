@@ -29,7 +29,9 @@ export async function getApiBaseUrl(): Promise<string> {
 
   // Logic for background script detection
   const now = Date.now();
-  if (cachedBaseUrl && (now - lastCheckTime < CACHE_TTL)) {
+  // Offline, a remembered dpdict.net is no use: look for a local server again.
+  const isUnreachable = !navigator.onLine && cachedBaseUrl === "https://dpdict.net";
+  if (cachedBaseUrl && !isUnreachable && (now - lastCheckTime < CACHE_TTL)) {
     return cachedBaseUrl;
   }
 
